@@ -1,0 +1,150 @@
+Apfel 9003
+Banane 9040
+Orange 9200
+Mandarine 9218
+Zitrone 9150
+Erdbeeren 9316
+Heidelbeeren 9050
+Himbeeren 9302
+Brombeeren 9042
+Weintrauben 9132
+Birne 9252
+Kiwi 9148
+Mango 9176
+Ananas 9266
+Wassermelone 9326
+Honigmelone 9184
+Pfirsich 9236
+Nektarine 9191
+Aprikose 9021
+Pflaumen 9279
+Süßkirschen 9070
+Granatapfel 9286
+Feige 9089
+Papaya 9226
+Avocado 9037
+Datteln getrocknet 9087
+Rosinen 9298
+Aprikosen getrocknet 9032
+Pflaumen getrocknet 9291
+Tomate 11529
+Gurke 11205
+Paprika rot 11821
+Paprika gelb 11951
+Paprika grün 11333
+Karotte roh 11124
+Karotten gekocht 11125
+Brokkoli roh 11090
+Brokkoli gekocht 11091
+Blumenkohl gekocht 11136
+Rosenkohl gekocht 11099
+Grünkohl gekocht 11234
+Spinat gekocht 11458
+Spinat roh 11457
+Kopfsalat 11250
+Eisbergsalat 11252
+Romanasalat 11251
+Feldsalat 11190
+Rucola 11959
+Zucchini roh 11477
+Zwiebel roh 11282
+Knoblauch 11215
+Lauch gekocht 11247
+Spargel gekocht 11012
+Grüne Bohnen gekocht 11053
+Erbsen gekocht 11305
+Mais gekocht 11168
+Kürbis gekocht 11423
+Kohlrabi roh 11241
+Radieschen 11429
+Fenchel roh 11957
+Staudensellerie 11143
+Weißkohl roh 11109
+Chinakohl roh 11119
+Mangold gekocht 11148
+Sauerkraut gekocht 11439
+Rote Bete gekocht 11081
+Champignons roh 11260
+Kartoffeln gekocht (geschält) 11367
+Pellkartoffeln 11365
+Süßkartoffel gekocht 11510
+Süßkartoffel gebacken 11508
+Reis weiß gekocht 20545
+Reis Vollkorn gekocht 20037
+Couscous gekocht 20029
+Bulgur gekocht 20013
+Quinoa gekocht 20137
+Hirse gekocht 20032
+Haferflocken 20038
+Weizenmehl Type 405 20481
+Weizenvollkornmehl 20080
+Weizenkleie 20077
+Vollmilch 3,5 % 1077
+Naturjoghurt 3,5 % 1116
+Gouda 1022
+Emmentaler 1040
+Edamer 1018
+Cheddar 1009
+Mozzarella 1026
+Parmesan 1033
+Feta 1019
+Camembert 1007
+Brie 1006
+Ricotta 1036
+Schlagsahne 1053
+Saure Sahne 1056
+Buttermilch 1088
+Butter 1145
+Ei gekocht 1129
+Eiklar 1124
+Hähnchenbrust gebraten 5064
+Hähnchenbrust roh 5062
+Lachs roh 15236
+Lachs gebraten 15237
+Thunfisch im eigenen Saft (Dose) 15121
+Kabeljau gebraten 15016
+Sardinen in Öl 15088
+Forelle gebraten 15241
+Garnelen gekocht 15151
+Rinderhack roh 23567
+Rinderleber gebraten 13327
+Schweinefilet gebraten 10061
+Lammkeule 17015
+Linsen gekocht 16070
+Kichererbsen (Dose) 16057
+Kidneybohnen (Dose) 16033
+Tofu 16426
+Edamame 11212
+Mandeln 12061
+Walnüsse 12155
+Haselnüsse 12120
+Cashewkerne 12087
+Erdnüsse geröstet 16390
+Pistazien 12151
+Paranüsse 12078
+Macadamianüsse 12131
+Pinienkerne 12147
+Kürbiskerne 12014
+Sonnenblumenkerne 12036
+Leinsamen geschrotet 12220
+Sesam 12023
+Olivenöl 4053
+Rapsöl 4582
+Sonnenblumenöl 4506
+Leinöl 42231
+Kokosfett 4047
+Honig 19296
+Zartbitterschokolade 19904
+Vollmilchschokolade 19120
+Ahornsirup 19353
+Orangensaft 9206
+Apfelsaft 9016
+Pils 14003
+Rotwein trocken 14096
+Weißwein trocken 14106
+Kaffee schwarz 14209
+Sojasauce 16123
+Senf 2046
+Ketchup 11935
+Mayonnaise 4025
+Oliven schwarz 9193

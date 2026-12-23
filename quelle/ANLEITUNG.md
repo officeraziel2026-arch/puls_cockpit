@@ -1,0 +1,44 @@
+# Anleitung für Änderungen am Puls-Cockpit
+
+Für Claude (oder jeden, der weiterbaut). Der Besitzer schreibt auf Deutsch, was er anders haben möchte; er programmiert nicht selbst. Alle Texte in der App sind deutsch, einfach und per Du.
+
+## Wo die App liegt
+
+- Repository: `officeraziel2026-arch/puls_cockpit`, Zweig `main`.
+- Adresse: https://officeraziel2026-arch.github.io/puls_cockpit/ (GitHub Pages, Zweig `main`, Ordner `/ (root)`).
+
+## Aufbau des Repositorys
+
+- **Hauptordner**: die fertige App, so wie GitHub Pages sie ausliefert. Nie von Hand ändern.
+- **quelle/src/page.html**: Seite und Aussehen. **quelle/src/js/*.js**: Programm in nummerierten Teilen, werden in dieser Reihenfolge zusammengesetzt. **quelle/src/shim.js**: Speicher, KI-Zugang, Service Worker, Updates.
+- **quelle/data/**: `curated.txt` (Alltagsliste), `build_data.py` (macht daraus und aus `roh/` die Dateien `foods.json` und `bls.json`), `studies_src.py` mit `studien_db.json` (Studienseite), `news.json` („Neu in dieser Version“), `studie_holen.py` (holt eine Studie von PubMed). **quelle/assets/verses.js**: Bibelverse (`V` reihum, `F` für Festtage).
+- **quelle/test/**: Prüfungen mit nachgemachtem Google und künstlicher Kamera.
+- **quelle/build.py**: baut `app/` (für das iPhone) und `claude/` (abgespeckte Fassung als Claude-Artefakt).
+
+## Eine Änderung ausliefern
+
+1. In `quelle/src` oder `quelle/data` ändern.
+2. In `quelle/data/news.json` oben einen Eintrag mit dem heutigen Datum ergänzen: `["2026.12.24",["Kurzer Satz.","Noch einer."]]`. Höchstens 8 kurze Sätze, die ersten drei sind sofort sichtbar. Gab es an dem Tag schon einen, dann `2026.12.24b`, `2026.12.24c` …
+3. `python3 quelle/build.py --test`, dann `python3 quelle/test/alle.py beide schnell`. Bei größeren Änderungen ohne `schnell`.
+4. `python3 quelle/veroeffentlichen.py`: prüft das Update von der jetzt veröffentlichten Fassung und legt die neue in den Hauptordner.
+5. `git add -A && git commit -m "…" && git push`.
+6. Dem Besitzer sagen: App öffnen, sie lädt die neue Version von allein (bis zu zehn Minuten später). Sonst Mehr → „Nach Update suchen“.
+
+Voraussetzungen: Python mit `playwright` (Chromium und WebKit), `pillow`, `numpy`; `node`; für `qr.py` auch `ffmpeg`.
+
+## Regeln, damit nie Daten verloren gehen
+
+- Die Daten hängen an der Adresse. Adresse, Repository-Name und Pages-Einstellung nicht ändern.
+- Namen im Speicher nicht umbenennen: IndexedDB `pulscockpit` mit `docs`, `kv`, `photos`, `prods`; localStorage `pulscockpit.v1` und alle `pc.*`.
+- Neue Felder nur ergänzen, mit Vorgabe für alte Stände. Alles, was gelesen wird, geht durch `clean`, `cleanProf`, `cleanEntry`, `cleanWork` in `03-storage-sync.js`: Dort jedes neue Feld eintragen, sonst wird es beim Laden entfernt.
+- Vor jedem Update legt die App selbst eine Sicherung an (`26-updates-sicherungen.js`). Diesen Weg nicht umgehen.
+- Schlüssel und Anmeldungen (`pc.key`, `pc.gh`) nie in Backups, Fehlermeldungen oder ins Repository schreiben. Nie im Chat danach fragen.
+
+## Gut zu wissen
+
+- `/*VERSION*/`, `/*FOODS*/`, `/*STUDIES*/`, `/*NEWS*/`, `/*VERSES*/` ersetzt der Bau. Die Zahl der Studien zählt er selbst.
+- Der Service Worker installiert eine Version nur, wenn die Seite dazu passt. So stört ein halb fertiger Upload nicht.
+- Tests greifen über `window.__T("Ausdruck")` in die App; das gibt es nur in der Testfassung.
+- Körperfett-Ziele, Kalorien und Nahrungsergänzung haben bewusste Untergrenzen und Obergrenzen (`FLOOR`, `kcalTarget`, `UL`). Nicht aufweichen.
+- Zahlen und Aussagen brauchen eine Quelle in `studies_src.py`, mit ehrlicher Genauigkeit.
+- Nie auf einem echten iPhone, mit echtem Armband oder echtem Google-Zugang geprüft, solange hier nichts anderes steht.

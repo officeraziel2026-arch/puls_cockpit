@@ -1,0 +1,15 @@
+/* ---------- Körperalter ---------- */
+const deC=v=>v==null||v===''?'':String(v).replace('.',',');
+function fillAge(){const b=P().ba||{};for(const[id,k]of BAF)$(id).value=k==='reg'?b[k]??'':deC(b[k]);$('bVo2').value=deC(P().vo2)}
+function drawAge(){const{R,av,have,sum,ba,a}=ageModel(),sg=v=>Math.abs(v)<.05?'±':v>0?'+':'−';for(const[id,k]of BAF)if(k!=='reg')$(id).placeholder=av[k]!=null?nf(av[k],k==='sl'?1:0):'';$('bRegO').textContent=av.sri!=null?`${nf(av.sri)} von 100`:'bitte wählen';
+ $('aNum').hidden=have<3;if(have<3){$('aNum').textContent='';$('aSub').textContent=`Trag mindestens 3 Werte ein (bisher ${have}).`}
+ else{$('aNum').textContent=nf(ba,1);$('aNum').style.color=sum<-.05?'var(--g)':sum>.05?'var(--r)':'';$('aSub').innerHTML=(Math.abs(sum)<.05?`Genau dein Alter (${a})`:`<b>${nf(Math.abs(sum),1)} Jahre ${sum<0?'jünger':'älter'}</b> als dein Alter (${a})`)+(have<9?`, ${9-have} ${9-have===1?'Wert fehlt':'Werte fehlen'} noch`:'')}
+ $('aRows').innerHTML='<div class="sm mut" style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.8em;gap:10px"><span></span><span style="display:flex;justify-content:space-between"><span>jünger</span><span>älter</span></span><span style="text-align:right">Jahre</span></div>'+R.map(r=>`<div class="cr"><span>${r.n}<small>${esc(r.txt)}, Ziel ${esc(r.ref)}</small></span><div class="cb">${r.miss?'':`<i style="${r.d<0?'right:50%':'left:50%'};width:${Math.abs(r.d)/5*50}%;background:${r.d<0?'var(--g)':'var(--r)'}"></i>`}</div><b>${r.miss?'–':sg(r.d)+nf(Math.abs(r.d),1)}</b></div>`).join('');
+ const worst=R.filter(r=>!r.miss&&r.d>.2).sort((x,y)=>y.d-x.d)[0];$('aTip').innerHTML=have<3?'':worst?`Größter Hebel: <b>${worst.n}</b>. Auf das Ziel (${esc(worst.ref)}) gebracht, wärst du rechnerisch etwa ${nf(worst.d,1)} Jahre jünger.`:'Alle erfassten Werte liegen im Zielbereich oder besser.';
+ if(have>=7){const k=today(),v=+ba.toFixed(2);if(S.ages[k]!==v){S.ages[k]=v;touchProf(false)}}
+ const ks=Object.keys(S.ages).sort(),win=(x,y)=>ks.filter(k=>{const n=dDiff(today(),k);return n>=x&&n<y}).map(k=>S.ages[k]),rc=win(0,7),old=win(28,42);
+ $('aPace').textContent=have>=7&&rc.length>=3&&old.length>=3?`Tempo der letzten fünf Wochen: ${nf(cl(1+((mean(rc)-mean(old))-35/365.25)/(35/365.25),-1,3),1)} × (1,0 × heißt im Takt der Zeit, darunter langsamer).`:'';
+ const pts=ks.filter(k=>dDiff(today(),k)<=180).map(k=>({x:dx(k),v:S.ages[k]}));$('aHistC').hidden=pts.length<4;if(pts.length>=4){const x0=Math.min(pts[0].x,-13);plot('aHist',{x0,x1:0,line:pts,fmt:v=>nf(v,1),unit:'Jahre',goal:a,goalN:'Dein Alter',xf:x=>dLong(xk(x)),xt:[x0,Math.round(x0/2),0].map(x=>({x,l:x?dShort(new Date(xk(x)+'T12:00')):'heute'})),h:160})}}
+for(const[id,k]of BAF)$(id).addEventListener(k==='reg'?'change':'input',e=>{const v=k==='reg'?e.target.value:pn(e.target.value);(P().ba??={})[k]=v==null||v===''||v<0?'':String(v);touchProf();drawAge()});
+$('bVo2').addEventListener('input',e=>{const v=pn(e.target.value);if(v!=null&&(v<10||v>95))return;P().vo2=v??'';P().vg=0;touchProf();drawAge()});
+

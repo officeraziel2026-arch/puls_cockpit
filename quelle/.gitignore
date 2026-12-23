@@ -1,0 +1,5 @@
+test/shots/
+__pycache__/
+out/
+app/
+claude/
