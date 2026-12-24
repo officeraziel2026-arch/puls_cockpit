@@ -4,7 +4,7 @@ from mock import CORS
 D=json.load(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/fixtures/disc.json',encoding='utf-8'))
 class GHM:
     def __init__(s,now=None,days=60):
-        s.now=now or dt.datetime.now();s.mode='ok';s.calls=[];s.tokens=0;s.auth=None;s.code='4/0Atest-code_abc';s.valid={'at1'};s.rt='1//rt-test';s.revoked=False;s.bad=[];R=random.Random(3);s.days={}
+        s.now=now or dt.datetime.now();s.mode='ok';s.puls=None;s.calls=[];s.tokens=0;s.auth=None;s.code='4/0Atest-code_abc';s.valid={'at1'};s.rt='1//rt-test';s.revoked=False;s.bad=[];R=random.Random(3);s.days={}
         for n in range(days,-1,-1):
             d=(s.now-dt.timedelta(days=n)).date();s.days[d]=dict(rhr=52+R.randint(0,6),hrv=45+R.random()*20,asleep=390+R.randint(0,80),bed=(23,R.randint(0,50)),steps=5000+R.randint(0,7000),z=[R.randint(20,80),R.randint(5,45),R.randint(0,25),R.randint(0,5)],kcal=2500+R.randint(0,600),br=14+R.random(),ox=96+R.random(),tp=34+R.random()*.4)
         t=s.now.date();s.ex=[dict(name='run1',d=t,h=(7,30),dur=2700,type='RUNNING',dn='Morgenlauf',hr=151,kcal=520.4,mm=8123456,z=[300,600,1500,300]),dict(name='gym1',d=t-dt.timedelta(days=1),h=(18,5),dur=3600,type='STRENGTH_TRAINING',dn='Krafttraining',hr=118,kcal=310.2,mm=None,z=[1200,1500,300,0]),dict(name='sauna1',d=t-dt.timedelta(days=1),h=(20,0),dur=1200,type='SAUNA',dn='Sauna',hr=110,kcal=60,mm=None,z=None),dict(name='pad1',d=t-dt.timedelta(days=3),h=(19,0),dur=5400,type='PADEL',dn='Padel',hr=139,kcal=800,mm=5000000,z=None)]
@@ -79,7 +79,14 @@ class GHM:
                     L.append(o)
             return await J(200,{'rollupDataPoints':L})
         if rest=='dataPoints:rollUp':
-            a=dt.datetime.fromisoformat(b['range']['startTime'].replace('Z','+00:00'));z=dt.datetime.fromisoformat(b['range']['endTime'].replace('Z','+00:00'));L=[];t=a;i=0
+            a=dt.datetime.fromisoformat(b['range']['startTime'].replace('Z','+00:00'));z=dt.datetime.fromisoformat(b['range']['endTime'].replace('Z','+00:00'));L=[];t=a;i=0;ws=int(float(b['windowSize'].rstrip('s')))
+            if ws<1 or int(b.get('pageSize',1440))>10000 or (z-a).days>14: s.bad.append('rollUp '+str(b));return await J(400,{'error':{'code':400}})
+            if ws==60:
+                s.min=getattr(s,'min',0)+1
+                while t<z:
+                    if s.puls: L.append({'startTime':t.isoformat().replace('+00:00','Z'),'endTime':(t+dt.timedelta(seconds=60)).isoformat(),'heartRate':{'beatsPerMinuteAvg':s.puls(t),'beatsPerMinuteMax':s.puls(t)+9,'beatsPerMinuteMin':60}})
+                    t+=dt.timedelta(seconds=60)
+                return await J(200,{'rollupDataPoints':L})
             while t<z: L.append({'startTime':t.isoformat().replace('+00:00','Z'),'endTime':(t+dt.timedelta(minutes=15)).isoformat(),'heartRate':{'beatsPerMinuteAvg':52+(i%40) if i>28 else 50+i%5,'beatsPerMinuteMax':90,'beatsPerMinuteMin':48}}) if i%17 else None;t+=dt.timedelta(minutes=15);i+=1
             return await J(200,{'rollupDataPoints':L})
         s.bad.append('Pfad '+P);await J(404,{})

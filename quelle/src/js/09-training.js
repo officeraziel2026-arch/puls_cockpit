@@ -15,6 +15,7 @@ new ResizeObserver(()=>{const cv=$('cv'),r=cv.getBoundingClientRect(),dp=deviceP
 $('demoBar').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;L.demo=b.dataset.d;for(const x of $('demoBar').querySelectorAll('[data-d]'))x.setAttribute('aria-pressed',x===b)};
 $('demoOff').onclick=stopDemo;$('connPill').onclick=pillTap;$('bConn2').onclick=connect;$('bDemo2').onclick=()=>{startDemo();location.hash='#training'};
 
+if($('pisC'))$('pisB').onclick=e=>{const a=e.target.closest('[data-pt]'),o=e.target.closest('[data-we]');if(a)pisteSheet(a.dataset.pt);if(o)pisteInfo(o.dataset.we,o.dataset.wk);if(e.target.id==='piA'){L.piA=true;drawPiste()}};
 /* Woche: Bewegung gegen die WHO-Empfehlung (150 Min. moderat oder 75 Min. intensiv, 2x Kraft) */
 function drawWeek(){const w=weekAct(),row=(n,v,g,u,c)=>`<div class="mini" style="grid-template-columns:7.5em minmax(0,1fr) auto"><span>${n}</span><div class="bar"><i style="width:${cl(v/g,0,1)*100}%;background:${v>=g?'var(--g)':c}"></i></div><span>${nf(v)} / ${g}${u}</span></div>`;
  $('wkAct').innerHTML=row('Aktiv gesamt',w.eq,150,' Min.','var(--blue)')+row('Krafttraining',w.n,2,' ×','var(--blue)')+`<p class="sm mut" style="margin:8px 0 0">Davon moderat ${nf(w.mo)} Min., intensiv ${nf(w.vi)} Min. Intensive Minuten zählen doppelt (WHO 2020).${w.eq>=150&&w.n>=2?' Beides geschafft.':''}</p>`}

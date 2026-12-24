@@ -30,7 +30,8 @@ function demoTick(){const t=Date.now(),sec=t/1000,tg=L.demo==='easy'?128:L.demo=
 function startDemo(){if(L.mode==='ble')disconnect();L.mode='demo';L.dd={trimp:0,z:[0,0,0,0,0],tk:0,mv:[0,0]};L.dh=72;L.lastT=0;L.timer=setInterval(demoTick,1000);setStat('demo','Demo');$('demoBar').hidden=false;render()}
 function stopDemo(){clearInterval(L.timer);L.timer=null;L.mode='off';L.hr=0;L.hist=[];L.rr=[];L.sess=null;L.last=null;L.meas=null;pill();$('demoBar').hidden=true;$('bSess').textContent='Training starten';render()}
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
-async function wake(on){try{if(on)L.wl=await navigator.wakeLock.request('screen');else{await L.wl?.release();L.wl=null}}catch{}}
+/* solange auf der Piste aufgezeichnet wird, lässt nur das Ende der Aufzeichnung den Bildschirm wieder los (f) */
+async function wake(on,f){if(!on&&R&&!f)return;try{if(on)L.wl=await navigator.wakeLock.request('screen');else{await L.wl?.release();L.wl=null}}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){UPD.hid=Date.now();saveLocal();flush()}else{if(L.sess||L.br||$('gT')||$('ppV'))wake(true);/* iOS gibt die Bildschirmsperre beim Wechsel frei */resume()}});
 addEventListener('pagehide',()=>saveLocal());
 

@@ -40,7 +40,7 @@ Die App prüft beim Öffnen, ob es eine neue Version gibt, sichert vorher alles 
 
 - Alles liegt nur auf dem Gerät. In diesem Ordner stehen keine persönlichen Daten.
 - Backup: Mehr → Daten → Als Datei sichern, am besten in iCloud Drive. Löschst du das App-Symbol, löscht iOS auch die Daten.
-- Mit der KI gehen Fotos, Fragen und die nötigen Werte an Google. Die App redet sonst nur mit Google Health und Open Food Facts.
+- Mit der KI gehen Fotos, Fragen und die nötigen Werte an Google. Die App redet sonst nur mit Google Health, Open Food Facts und auf der Piste mit Open-Meteo (Wetter, Standort auf rund 1 km gerundet).
 - Nur für dich selbst gedacht: Google erlaubt den kostenlosen KI-Zugang in der EU nicht für Apps, die man an andere weitergibt.
 
 ## Grenzen

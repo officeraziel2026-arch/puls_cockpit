@@ -17,7 +17,7 @@ F=R+'assets/';sans=F+'sans.woff2';ser=F+'serif.woff2';seri=F+'serif-i.woff2'
 DESC='Private Fitness-App: Erholung, Training, Schlaf, Essen mit allen Nährstoffen, Körper, Haut und Zähne.'
 spl=[(393,852,'16'),(402,874,'16p')]
 splash=''.join(f'<link rel="apple-touch-startup-image" media="screen and (device-width:{w}px) and (device-height:{h}px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait) and (prefers-color-scheme:{m})" href="start-{n}-{m}.png">\n' for w,h,n in spl for m in('light','dark'))
-CSP="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://health.googleapis.com https://oauth2.googleapis.com https://world.openfoodfacts.org https://search.openfoodfacts.org; object-src 'none'; base-uri 'none'; form-action 'self'"
+CSP="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://generativelanguage.googleapis.com https://health.googleapis.com https://oauth2.googleapis.com https://world.openfoodfacts.org https://search.openfoodfacts.org https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'self'"
 head_app=f'''<meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="description" content="{DESC}">
 <meta name="robots" content="noindex,nofollow">
