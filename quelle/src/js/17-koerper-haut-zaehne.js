@@ -173,7 +173,7 @@ async function runScan(k,file,text,more=[]){if(!needAI(!!file))return;const s=aw
  openSheet(shd(SCANS[k].t)+scanBox(k,url)+`<div id="aiBox"><p class="sm mut">Meist 10–40 Sekunden.</p><button id="aiStop" class="wide">Abbrechen</button></div>`);L.ai=ctl;scanRun();$('aiStop').onclick=()=>closeSheet();
  try{const opt={modelTier:'complex',signal:ctl.signal};let im=[];if(file){im=await Promise.all([file,...more].map(f=>shrink(f,k==='night'||k==='work'?2000:1600)));opt.images=im}const r=await s.json(PR[k](text),opt);
   if(!r||typeof r!=='object'||r.ok===false){fail(str(r?.grund,200)||'Das konnte ich nicht auswerten. Versuch ein anderes Foto.');return}scanEnd(true);if(APP&&KEEP.includes(k)&&LS.get('pc.keep')&&im[0])photoKeep(k,im[0]);SV[k](r)}
- catch(e){if(e?.code==='cancelled')return;fail(AIERR(e?.code));if(e?.code==='not_granted'||e?.code==='sampling_disabled')L.smp=null}
+ catch(e){if(e?.code==='cancelled')return;scanEnd(false);aiFail($('aiBox'),e?.code,()=>runScan(k,file,text,more));if(e?.code==='not_granted'||e?.code==='sampling_disabled')L.smp=null}
  finally{if(L.ai===ctl)L.ai=null}}
 
 /* Vergleichsfotos: liegen nur im Speicher dieses iPhones, nie im Backup */

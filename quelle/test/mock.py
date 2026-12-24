@@ -1,19 +1,24 @@
 """Nachgebaute Antworten von Google Gemini und Open Food Facts, nach den echten Formaten."""
-import json
+import json,asyncio
 CORS={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'}
 class AI:
     """mode: ok | badkey | badkeyAQ | quota_day | quota_min | region | down | offline | blocked | garbage"""
-    def __init__(s): s.mode='ok';s.calls=[];s.reply=None;s.quota=set();s.gemma='ok'
+    def __init__(s): s.mode='ok';s.calls=[];s.reply=None;s.quota=set();s.gemma='ok';s.denied=set();s.voll=0;s.keys=None;s.gesehen=[];s.lahm={}
     async def route(s,r):
         q=r.request;u=q.url
         if q.method=='OPTIONS': return await r.fulfill(status=204,headers=CORS)
         J=lambda st,o:r.fulfill(status=st,headers=CORS,content_type='application/json',body=json.dumps(o))
         if s.mode=='offline': return await r.abort('internetdisconnected')
+        key=q.headers.get('x-goog-api-key','');s.gesehen.append(key)
+        if s.keys is not None and key not in s.keys: return await J(400,{'error':{'code':400,'message':'API key not valid. Please pass a valid API key.','status':'INVALID_ARGUMENT','details':[{'@type':'type.googleapis.com/google.rpc.ErrorInfo','reason':'API_KEY_INVALID','domain':'googleapis.com'}]}})
         if s.mode=='badkey': return await J(400,{'error':{'code':400,'message':'API key not valid. Please pass a valid API key.','status':'INVALID_ARGUMENT','details':[{'@type':'type.googleapis.com/google.rpc.ErrorInfo','reason':'API_KEY_INVALID','domain':'googleapis.com'}]}})
         if s.mode=='badkeyAQ': return await J(401,{'error':{'code':401,'message':'Request had invalid authentication credentials.','status':'UNAUTHENTICATED'}})
-        if '/models?' in u: return await J(200,{'models':[{'name':'models/'+n,'supportedGenerationMethods':['generateContent','countTokens'],'outputTokenLimit':32768 if 'gemma' in n else 65536} for n in('gemma-3-27b-it','gemma-4-26b-a4b-it','gemma-4-31b-it','gemini-3.6-flash','gemini-3.8-flash','gemini-3.8-pro','gemini-3.5-flash-lite','gemini-embedding-001','gemini-3.8-flash-image')]})
+        if '/models?' in u: return await J(200,{'models':[{'name':'models/'+n,'supportedGenerationMethods':['generateContent','countTokens'],'outputTokenLimit':32768 if 'gemma' in n else 65536} for n in('gemini-4-carbon','gemini-2.5-flash','gemini-helium','gemini-4-helium','gemini-flash-latest','gemini-4-hydrogen','gemma-3-27b-it','gemma-4-26b-a4b-it','gemma-4-31b-it','gemini-3.6-flash','gemini-3.8-flash','gemini-3.8-pro','gemini-3.5-flash-lite','gemini-embedding-001','gemini-3.8-flash-image')]})
         model=u.split('/models/')[1].split(':')[0];body=json.loads(q.post_data);s.calls.append((model,body))
         if s.mode=='region': return await J(400,{'error':{'code':400,'message':'User location is not supported for the API use.','status':'FAILED_PRECONDITION'}})
+        if model in s.lahm: await asyncio.sleep(s.lahm[model])
+        if model in s.denied: return await J(403,{'error':{'code':403,'message':'Permission denied on the service.','status':'PERMISSION_DENIED','details':[{'@type':'type.googleapis.com/google.rpc.ErrorInfo','reason':'ACCESS_DENIED','domain':'googleapis.com','metadata':{'service':'generativelanguage.googleapis.com'}}]}})
+        if s.voll>0: s.voll-=1;return await J(503,{'error':{'code':503,'message':'The model is overloaded. Please try again later.','status':'UNAVAILABLE'}})
         if s.mode=='down': return await J(503,{'error':{'code':503,'message':'The model is overloaded. Please try again later.','status':'UNAVAILABLE'}})
         if s.mode=='quota_day' or model in s.quota: return await J(429,{'error':{'code':429,'message':'You exceeded your current quota','status':'RESOURCE_EXHAUSTED','details':[{'@type':'type.googleapis.com/google.rpc.QuotaFailure','violations':[{'quotaId':'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}]},{'@type':'type.googleapis.com/google.rpc.RetryInfo','retryDelay':'33s'}]}})
         if model.startswith('gemma'):

@@ -1,5 +1,5 @@
 /* Offline-Start: alles liegt im Speicher des iPhones, neue Versionen laden im Hintergrund */
-const VER='2026.12.24-4071c9',V='pc-'+VER,CORE=['./','manifest.webmanifest','sans.woff2','serif.woff2','serif-i.woff2','icon-180.png','icon-192.png'],BIG=['bls.json','zxing.js','zxing.wasm','icon-512.png','datenschutz.html'];
+const VER='2026.12.24-af33f4',V='pc-'+VER,CORE=['./','manifest.webmanifest','sans.woff2','serif.woff2','serif-i.woff2','icon-180.png','icon-192.png'],BIG=['bls.json','zxing.js','zxing.wasm','icon-512.png','datenschutz.html'];
 /* Manche Anbieter leiten index.html auf / um. Weitergeleitete Antworten lehnt Safari beim Start aus dem Speicher ab, darum werden sie neu verpackt. */
 const load=async(c,u)=>{const r=await fetch(u,{cache:'reload'});if(!r.ok)throw new Error(u+' '+r.status);
  /* Liefert der Anbieter noch die alte Seite aus seinem Zwischenspeicher, lieber später nochmal versuchen */
