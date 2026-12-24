@@ -437,7 +437,7 @@ a.card{display:block;color:inherit;text-decoration:none}.lnk{display:flex;align-
 <div id="ps" hidden role="dialog" aria-modal="true" aria-label="Aufzeichnung auf der Piste"></div>
 <div id="toast" role="status" hidden><style>#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 26px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;width:max-content;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgb(0 0 0/.25)}#toast[hidden]{display:none}#toast:has(#toastB[hidden]){padding-right:16px}#toast button{min-height:36px;background:transparent;color:var(--bg);text-decoration:underline}.kb #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}@media(min-width:960px){#toast{bottom:24px}}</style><span id="toastT"></span><button id="toastB" hidden></button></div>
 <script>
-window.__APP__=true;window.__V__='2026.12.24-7a70f2';
+window.__APP__=true;window.__V__='2026.12.24-862d94';
 /* Cloudflare und Netlify geben jedem Hochladen eine eigene Adresse. Die feste Adresse nehmen, sonst lägen die Daten nach jedem Update woanders. */
 {const h=/^(?:[0-9a-f]{8}\.|[0-9a-f]{24}--)([\w-]+\.(?:pages\.dev|netlify\.app))$/.exec(location.hostname);if(h)location.replace('https://'+h[1]+location.pathname+location.search+location.hash)}
 (()=>{
@@ -2423,20 +2423,22 @@ $('bGym').onclick=gymSheet;
 
 /* ---------- Vorschlag für die Krafteinheit: Muskeln mit den wenigsten Sätzen zuerst, am liebsten mit deinen eigenen Übungen ---------- */
 /* Gewicht der Muskeln bei der Auswahl: große zuerst. Gestern Trainiertes zählt nur ein Viertel, heute Trainiertes gar nicht */
+/* wer noch keine Übungen eingetragen hat, bekommt gängige: vorn, was am meisten Muskeln auf einmal trifft */
+const GPF=['Kniebeuge','Bankdrücken','Latzug','Rumänisches Kreuzheben','Schulterdrücken','Rudern','Beinpresse','Schrägbankdrücken','Bizepscurls','Trizepsdrücken am Kabel','Hip Thrust','Seitheben','Beinheben','Beinbeuger','Beinstrecker','Wadenheben'];
 const GPW={ruecken:1,brust:1,quad:1,hams:.9,schulter:.8,bizeps:.6,trizeps:.6,po:.5,bauch:.5,wade:.4};
 function gymPlan(skip=[],nMax=5){const K=lifts().filter(o=>o.l.at(-1).k>=dayKey(120)),w=musWeek().o,last={},low=day().rec!=null&&day().rec<34,no=new Set(skip.map(norm));
  for(const o of K)for(const[k,f]of musOf(o.n,o.m)||[])if(f===1&&!(last[k]>=o.l.at(-1).k))last[k]=o.l.at(-1).k;
  const need=Object.fromEntries(MUS.map(([k])=>{const d=last[k]?dDiff(today(),last[k]):9;return[k,Math.max(0,10-w[k])*GPW[k]*(d<=0?0:d===1?.25:1)]})),
-  C=[...K.map(o=>({n:o.n,m:musOf(o.n,o.m)||[],k:o.m,o,b:dDiff(today(),o.l.at(-1).k)<=42?1.35:1.15})),...Object.values(MUX).flatMap(a=>a.slice(0,2)).filter(n=>!K.some(o=>norm(o.n)===norm(n))).map(n=>({n,m:musOf(n)||[],b:1}))].filter(c=>c.m.length&&!no.has(norm(c.n))),out=[];
- while(out.length<nMax){let b=null,v=1.5;for(const c of C){if(out.includes(c))continue;const x=c.m.reduce((s,[k,f])=>s+f*need[k],0)*c.b;if(x>v){v=x;b=c}}if(!b)break;out.push(b);for(const[k,f]of b.m)need[k]=Math.max(0,need[k]-f*5*GPW[k])}
+  C=[...K.map(o=>({n:o.n,m:musOf(o.n,o.m)||[],k:o.m,o,b:dDiff(today(),o.l.at(-1).k)<=42?1.35:1.15})),...GPF.filter(n=>!K.some(o=>norm(o.n)===norm(n))).map((n,i)=>({n,m:musOf(n)||[],b:1.1-i*.025}))].filter(c=>c.m.length&&!no.has(norm(c.n))),out=[];
+ while(out.length<nMax){let b=null,v=1.5;for(const c of C){if(out.includes(c))continue;/* dieselbe Hauptmuskelgruppe nur, wenn sonst nichts Besseres übrig ist */const x=c.m.reduce((s,[k,f])=>s+f*need[k],0)*c.b*(out.some(o=>o.m[0][0]===c.m[0][0])?.4:1);if(x>v){v=x;b=c}}if(!b)break;out.push(b);for(const[k,f]of b.m)need[k]=Math.max(0,need[k]-f*5*GPW[k])}
  /* mehrgelenkige Übungen zuerst, dann einzelne Muskeln */
- return out.sort((a,b)=>(b.m.length>1)-(a.m.length>1)).map(c=>{if(!c.o)return{n:c.n,s:3,r:10,kg:0,neu:1};const z=c.o.l.at(-1),t=topOf(z),q=nextV(z,c.n,c.k),al=z.rows.reduce((a,x)=>a+x.s,0),s=low?2:cl(Math.max(t.s,Math.min(3,al)),2,4);return low?{n:c.n,s,r:t.hi,kg:t.kg}:{n:c.n,s,r:q.r,kg:q.kg}})}
+ return out.sort((a,b)=>(b.m.length>1)-(a.m.length>1)).map(c=>{if(!c.o)return{n:c.n,s:low?2:3,r:10,kg:0,neu:1};const z=c.o.l.at(-1),t=topOf(z),q=nextV(z,c.n,c.k),al=z.rows.reduce((a,x)=>a+x.s,0),s=low?2:cl(Math.max(t.s,Math.min(3,al)),2,4);return low?{n:c.n,s,r:t.hi,kg:t.kg}:{n:c.n,s,r:q.r,kg:q.kg}})}
 const gpT=x=>x.neu?`${x.s} × ${x.r}, leicht anfangen`:setT(x.s,x.r,x.kg),gpMin=(l,rs)=>Math.round((l.reduce((a,x)=>a+x.s,0)*((rs||120)+45)/60+5)/5)*5;
 /* Liste im laufenden Training: Fortschritt je Übung, die nächste offene ist hervorgehoben */
 function gpHtml(g){const l=g.pl||[];if(!l.length)return'';const c=n=>g.sets.filter(x=>norm(x.n)===norm(n)).length,nx=l.find(x=>c(x.n)<x.s);
  return`<div class="lnk" style="margin-top:16px"><b>Vorschlag für heute</b><span class="sm mut">etwa ${gpMin(l,g.rs)} Min.</span></div><div class="gpl">${l.map(x=>{const d=c(x.n);return`<button type="button" data-gp="${esc(x.n)}" class="${x===nx?'nx':''}" aria-label="${esc(x.n)}, ${gpT(x)}, ${d} von ${x.s} Sätzen fertig"><span><b>${esc(x.n)}</b><small>${gpT(x)}</small></span><i>${Array.from({length:x.s},(_,i)=>`<u class="${i<d?'on':''}"></u>`).join('')}</i></button>`}).join('')}</div>${g.sets.length?'':`<div class="row" style="margin:10px 0 0"><button type="button" class="tiny" data-gpx="neu">Andere Übungen</button><button type="button" class="tiny" data-gpx="aus">Ohne Vorschlag</button></div>`}`}
 /* Satz unter dem Startknopf */
-function gpLine(){const l=gymPlan();if(!l.length)return'Alle Muskeln hatten in den letzten Tagen genug. Pause passt, oder du trainierst, worauf du Lust hast.';const low=day().rec!=null&&day().rec<34;return`${low?'Deine Erholung ist niedrig, darum nur je zwei Sätze mit den alten Gewichten. ':''}Vorschlag: ${l.map(x=>x.n).join(', ').replace(/, ([^,]*)$/,' und $1')}, etwa ${gpMin(l,+LS.get('pc.rest')||120)} Minuten.`}
+function gpLine(){const l=gymPlan();if(!l.length)return'Alle Muskeln hatten in den letzten Tagen genug. Pause passt, oder du trainierst, worauf du Lust hast.';const low=day().rec!=null&&day().rec<34,t=`${l.map(x=>x.n).join(', ').replace(/, ([^,]*)$/,' und $1')}, etwa ${gpMin(l,+LS.get('pc.rest')||120)} Minuten.`;return(low?`Heute bringt dir eine Pause mehr. Wenn du trotzdem trainierst, dann locker mit je zwei Sätzen: ${t}`:`Vorschlag: ${t}`)+(l.every(x=>x.neu)?' Trag einmal deine Übungen ein, dann passt er genau zu dir.':'')}
 
 /* ---------- Screenshots aus Google Health ---------- */
 GUIDE.night=GUIDE.work='<rect x="33" y="7" width="34" height="86" rx="7"/><path d="M45 13h10M40 28h20M40 37h13M40 52h20M40 61h16M40 76h20"/>';
