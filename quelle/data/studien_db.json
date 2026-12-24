@@ -2760,5 +2760,326 @@
    "Cho"
   ],
   "ab": "Smartwatches are widely used to monitor physiological responses during exercise; however, their accuracy in measuring heart rate (HR) and energy expenditure (EE) across different exercise modalities remains insufficiently characterized. This study evaluated the accuracy of HR and EE measurements obtained from four commercially available smartwatches in comparison with gold-standard reference methods. Sixty-two healthy adult men performed standardized endurance and resistance exercise protocols while simultaneously wearing four smartwatches (Apple, Galaxy, Fitbit, and Garmin). HR was measured using electrocardiography (ECG), and EE was determined using indirect calorimetry. Measurement accuracy was assessed using repeated-measures analysis of variance, Pearson's correlation analysis, intraclass correlation coefficients (ICCs), and Bland-Altman analyses. All smartwatches demonstrated high accuracy in HR measurements during both endurance and resistance exercises. During endurance exercise, HR measurements from all smartwatch brands were comparable to those obtained via ECG, whereas during resistance exercise, only the Apple Watch showed no significant difference from the ECG. HRs showed strong correlations with ECG readings (r = 0.64-0.97), excellent reliability (ICC > 0.94), and narrow limits of agreement (approximately ±10 bpm). In contrast, the EE measurements exhibited limited accuracy across all devices. During endurance exercise, EE was consistently underestimated with wide limits of agreement. EE accuracy further deteriorated during resistance exercise, showing weak correlations with indirect calorimetry (r = 0.10-0.34) and poor reliability (ICC < 0.45). Overall, smartwatches provide accurate HR measurements across endurance and resistance exercise modalities, supporting their use in exercise intensity monitoring and HR-based training. However, smartwatch-derived EE estimates do not accurately reflect the metabolic demands, particularly during resistance exercises. Future research should focus on improving EE estimation algorithms through multimodal biosignal integration and machine-learning approaches, and validating these methods across diverse populations and exercise modalities."
+ },
+ "hill2013": {
+  "pmid": "23668764",
+  "ti": "Effect of plasma donation and blood donation on aerobic and anaerobic responses in exhaustive, severe-intensity exercise.",
+  "jo": "Appl Physiol Nutr Metab",
+  "yr": "2013",
+  "vol": "38",
+  "pg": "551-7",
+  "doi": "10.1139/apnm-2012-0361",
+  "au": [
+   "Hill",
+   "Vingren",
+   "Burdette"
+  ],
+  "ab": "The purpose of this study was to investigate the immediate and delayed effects of plasma donation and blood donation on responses in exhaustive, severe-intensity exercise. Nineteen young men and women performed exhaustive cycle ergometer tests at ∼3.3 W·kg(-1) before and then 2 h, 2 days, and 7 days after withdrawal of either 8-10 mL·kg(-1) (∼700 mL) of plasma (n = 10) or 1 unit (450 mL) of whole blood (n = 9). Time to exhaustion was significantly (p < 0.05) decreased after the removal of plasma (-11% after 2 h) and after the removal of blood (-19% after 2 h and -7% after 2 days). Maximal oxygen uptake (.VO(2max)) was not affected by plasma donation, but .VO(2max) was reduced following blood withdrawal (-15% after 2 h, -10% after 2 days, and -7% after 7 days) presumably because of effects on blood volume, total haemoglobin content, and haemoglobin concentration. The kinetics of the oxygen uptake (.VO2) response was not affected by either intervention. Two measures of anaerobic capacity, postexercise blood lactate concentration, and maximal accumulated oxygen deficit were reduced (-14%, -15%, respectively) 2 h after plasma donation, but neither was affected by blood donation. Removal of plasma and removal of blood have different effects on blood constituency, on the .VO2 response, and on performance. Plasma donation appears to affect exercise performance because of reduced anaerobic capacity, whereas blood donation affects performance because of lowered .VO(2max)."
+ },
+ "vanremoortel2017": {
+  "pmid": "27807869",
+  "ti": "The effect of a standard whole blood donation on oxygen uptake and exercise capacity: a systematic review and meta-analysis.",
+  "jo": "Transfusion",
+  "yr": "2017",
+  "vol": "57",
+  "pg": "451-462",
+  "doi": "10.1111/trf.13893",
+  "au": [
+   "Van Remoortel",
+   "De Buck",
+   "Compernolle",
+   "Deldicque",
+   "Vandekerckhove"
+  ],
+  "ab": "[BACKGROUND] Blood is a life-saving product for many people worldwide. Voluntary blood donation serves the demand for blood but there are concerns among potential donors about the impact of blood loss on exercise performance. This systematic review aimed to collect the best available evidence of the effect of a standard whole blood donation on aerobic exercise performance. [STUDY DESIGN AND METHODS] Studies from six databases dealing with a standard whole blood donation (400-500 mL) followed by (sub)maximal exercise were retained. The outcomes included exercise-related blood variables (hemoglobin [Hb] concentration, hematocrit, and red blood cell count) and endurance exercise variables ((sub)maximal oxygen uptake, peak work rate, and time to exhaustion). Overall effects at different time points postdonation were investigated by performing meta-analyses and calculating mean differences (and 95% confidence intervals). The GRADE methodology (Grades of Recommendation, Assessment, Development, and Evaluation) was used to assess the quality of evidence. [RESULTS] We identified 6237 references and finally included 18 before-after studies of low quality. Twenty-four to 48 hours after a blood donation, 1) Hb concentration was reduced (7% decrease) until 14 days after the blood donation (4% decrease), 2) maximal oxygen uptake (VO2max ) was lower (7% decrease), and 3) a reduction in maximal exercise capacity (10% decrease) was present. [CONCLUSION] The best available evidence indicates that a standard whole blood donation (400-500 mL) leads to small but potentially physiologically important reductions in Hb levels, VO2max , and maximal exercise capacity in the first 2 days after the blood donation."
+ },
+ "pottgiesser2008": {
+  "pmid": "18466177",
+  "ti": "Recovery of hemoglobin mass after blood donation.",
+  "jo": "Transfusion",
+  "yr": "2008",
+  "vol": "48",
+  "pg": "1390-7",
+  "doi": "10.1111/j.1537-2995.2008.01719.x",
+  "au": [
+   "Pottgiesser",
+   "Specker",
+   "Umhau",
+   "Dickhuth",
+   "Roecker",
+   "Schumacher"
+  ],
+  "ab": "[BACKGROUND] Blood donation plays an important role in every health care system. Measurement of hemoglobin (Hb) concentration or hematocrit to assess hematologic recovery after donation may not adequately reflect the true amount of blood as they are affected by plasma volume fluctuations. Instead, total Hb mass (tHb) is the variable of choice and can be determined in routine clinical practice. Therefore, the purpose was to investigate the recovery of tHb after standard blood donation. [STUDY DESIGN AND METHODS] The optimized CO rebreathing method was used for evaluation of tHb before and after 1-unit (erythrocyte concentrate) standard blood donation in 29 male volunteers (30 +/- 10 years, 181 +/- 7 cm, 76.6 +/- 11.2 kg). Subsequently, tHb measurements were performed in regular intervals until one of two termination criteria was met. [RESULTS] After donation of approximately 550 mL of whole blood, the lost amount of tHb of 75 +/- 15 g (8.8 +/- 1.9%) was recovered after a mean of 36 +/- 11 days (range, 20-59 days). [CONCLUSIONS] The results of this study confirm the minimal, recommended donation intervals (56 days for men) as adequate when, for the first time, judged upon by tHb as a direct marker of hematologic recovery."
+ },
+ "kiss2015": {
+  "pmid": "25668261",
+  "ti": "Oral iron supplementation after blood donation: a randomized clinical trial.",
+  "jo": "JAMA",
+  "yr": "2015",
+  "vol": "313",
+  "pg": "575-83",
+  "doi": "10.1001/jama.2015.119",
+  "au": [
+   "Kiss",
+   "Brambilla",
+   "Glynn",
+   "Mast",
+   "Spencer",
+   "Stone",
+   "Kleinman",
+   "Cable",
+   "National Heart, Lung, and Blood Institute (NHLBI) Recipient Epidemiology and Donor Evaluation Study–III (REDS-III)"
+  ],
+  "ab": "[IMPORTANCE] Although blood donation is allowed every 8 weeks in the United States, recovery of hemoglobin to the currently accepted standard (12.5 g/dL) is frequently delayed, and some donors become anemic. [OBJECTIVE] To determine the effect of oral iron supplementation on hemoglobin recovery time (days to recovery of 80% of hemoglobin removed) and recovery of iron stores in iron-depleted (\"low ferritin,\" ≤26 ng/mL) and iron-replete (\"higher ferritin,\" >26 ng/mL) blood donors. [DESIGN, SETTING, AND PARTICIPANTS] Randomized, nonblinded clinical trial of blood donors stratified by ferritin level, sex, and age conducted in 4 regional blood centers in the United States in 2012. Included were 215 eligible participants aged 18 to 79 years who had not donated whole blood or red blood cells within 4 months. [INTERVENTIONS] One tablet of ferrous gluconate (37.5 mg of elemental iron) daily or no iron for 24 weeks (168 days) after donating a unit of whole blood (500 mL). [MAIN OUTCOMES AND MEASURES] Time to recovery of 80% of the postdonation decrease in hemoglobin and recovery of ferritin level to baseline as a measure of iron stores. [RESULTS] The mean baseline hemoglobin levels were comparable in the iron and no-iron groups and declined from a mean (SD) of 13.4 (1.1) g/dL to 12.0 (1.2) g/dL after donation in the low-ferritin group and from 14.2 (1.1) g/dL to 12.9 (1.2) g/dL in the higher-ferritin group. Compared with participants who did not receive iron supplementation, those who received iron supplementation had shortened time to 80% hemoglobin recovery in both the low-ferritin (mean, 32 days, interquartile range [IQR], 30-34, vs 158 days, IQR, 126->168) and higher-ferritin groups (31 days, IQR, 29-33, vs 78 days, IQR, 66-95). Median time to recovery to baseline ferritin levels in the low-ferritin group taking iron was 21 days (IQR, 12-84). For participants not taking iron, recovery to baseline was longer than 168 days (IQR, 128->168). Median time to recovery to baseline in the higher-ferritin group taking iron was 107 days (IQR, 75-141), and for participants not taking iron, recovery to baseline was longer than 168 days (IQR, >168->168). Recovery of iron stores in all participants who received supplements took a median of 76 days (IQR, 20-126); for participants not taking iron, median recovery time was longer than 168 days (IQR, 147->168 days; P < .001). Without iron supplements, 67% of participants did not recover iron stores by 168 days. [CONCLUSIONS AND RELEVANCE] Among blood donors with normal hemoglobin levels, low-dose iron supplementation, compared with no supplementation, reduced time to 80% recovery of the postdonation decrease in hemoglobin concentration in donors with low ferritin (≤26 ng/mL) or higher ferritin (>26 ng/mL). [TRIAL REGISTRATION] clinicaltrials.gov Identifier: NCT01555060."
+ },
+ "wachsmuth2024": {
+  "pmid": "38884363",
+  "ti": "Impact of a single blood donation on hemoglobin mass, iron stores, and maximum oxygen uptake in pre-menopausal women-A pilot study.",
+  "jo": "Transfusion",
+  "yr": "2024",
+  "vol": "64",
+  "pg": "1481-1491",
+  "doi": "10.1111/trf.17917",
+  "au": [
+   "Wachsmuth",
+   "Haupt",
+   "Bauer",
+   "Schierbauer",
+   "Treff",
+   "Steinacker",
+   "Rilstone",
+   "Schmidt"
+  ],
+  "ab": "[BACKGROUND] During whole blood donation (BD), 500 mL of blood is drawn. The time interval between two BDs is at least 8-12 weeks. This period might be insufficient for restoring hemoglobin mass (Hbmass) and iron especially in women, who generally have lower Hbmass and iron availability. Since both variables influence physical performance, this pilot study aimed to monitor Hbmass, iron status, and maximum oxygen uptake (V̇O2max) recovery in women after a single BD. [STUDY DESIGN AND METHODS] In 10 women (24.7 ± 1.7 years), Hbmass, hemoglobin concentration [Hb], iron status, and V̇O2max were assessed before and up to 12 weeks after a single BD. [RESULTS] BD reduced Hbmass from 562 ± 70 g to 499 ± 64 g (p < .001). Although after 8 weeks no significant mean difference was detected, 7 women had not returned to baseline after 12 weeks. [Hb] did not return to initial values (13.4 ± 0.7 g/dL) after 12 weeks (12.9 ± 0.7 g/dL, p < .01). Ferritin decreased from baseline until week 6 (40.9 ± 34.2 ng/mL vs. 12.1 ± 6.9 ng/mL, p < .05) and was not restored after 12 weeks (18.4 ± 12.7 ng/mL, p < .05), with 6 out of 10 women exhibiting iron deficiency (ferritin <15 ng/mL). V̇O2max was reduced by 213 ± 47 mL/min (7.2 ± 1.2%; p < .001) and remained below baseline after 12 weeks (3.2 ± 1.4%, p < .01). [DISCUSSION] For most pre-menopausal women, 12 weeks were not sufficient to recover from BD and achieve baseline Hbmass and iron stores resulting in prolonged reduction of aerobic capacity. A subsequent BD might lead to a severe anemia."
+ },
+ "steele2026": {
+  "pmid": "42606170",
+  "ti": "Effects of plasma donation on blood rheology and peripheral vascular function.",
+  "jo": "J Physiol",
+  "yr": "2026",
+  "vol": "604",
+  "pg": "7076-7091",
+  "doi": "10.1113/JP289963",
+  "au": [
+   "Steele",
+   "Kightley-Kauser",
+   "Dizon",
+   "Ainslie"
+  ],
+  "ab": "Plasma donation, the removal of plasma and reinfusion of cellular components, is widely used to produce plasma-derived products; however its physiological effects on blood rheology and peripheral vascular function remain poorly understood. This study investigated the effects of plasma donation (Investigation 1) on blood viscosity, red blood cell (RBC) deformability and aggregation, and brachial artery reactive hyperaemia flow-mediated dilatation (RH-FMD), and compared these responses with those induced by frusemide-mediated haemoconcentration (40 mg; Investigation 2) to isolate the independent effects of plasma volume contraction. In Investigation 1, 15 participants (7 females; 25 ± 5 years) underwent plasma donation and were assessed at baseline, immediately after, and 24 h following donation. In Investigation 2, 13 participants (6 females; 24 ± 5 years) underwent diuresis (i.e. plasma contraction), with measurements taken pre- and 4 h following frusemide. Blood rheology parameters and RH-FMD were evaluated at each time point. Both interventions similarly increased haemoglobin (∼8%) and whole blood viscosity (7.6% post-donation; 13.1% post-diuresis, P<0.001), but neither altered shear stress, blood flow, or vascular reactivity. Plasma donation, but not plasma contraction, acutely reduced RBC deformability (theoretical maximum elongation index, P = 0.0403) and increased reactive hyperaemia (∼23%, P = 0.0386), with RBC deformability recovering (P = 0.589) and aggregation decreasing by 24 h (P = 0.0107). Systolic blood pressure declined following plasma donation (P = 0.0123) and remained reduced at 24 h (P = 0.0457), which was not observed following plasma contraction. These findings suggest that plasma donation transiently impairs RBC deformability, lowers systolic pressure, and enhances microvascular reactivity. These effects are unlikely driven by haemoconcentration and may instead reflect changes in macromolecules, RBC mechanics, or anticoagulants. KEY POINTS: Plasma donation is becoming increasingly common due to the global demand for plasma-derived therapeutics. Despite its widespread use, the consequences of plasma donation for blood rheology (e.g. red blood cell deformability) and vascular health remain poorly understood. In this study, we compared individuals who underwent plasma donation with those who ingested an oral diuretic, which reduced plasma volume through diuresis, to isolate the effects of haemoconcentration. Neither intervention altered most blood rheology or vascular function. However, plasma donation transiently reduced red blood cell deformability and enhanced microvascular function. These findings indicate that plasma donation does not adversely affect blood rheology or vascular function and may promote transient beneficial vascular effects, suggesting minimal impact on blood rheology and vascular function."
+ },
+ "haugen2025": {
+  "pmid": "40876898",
+  "ti": "The effect of plasma donation frequency on total serum protein, immunoglobulin G and donor safety: A non-inferiority randomized controlled trial.",
+  "jo": "Vox Sang",
+  "yr": "2025",
+  "vol": "120",
+  "pg": "1205-1215",
+  "doi": "10.1111/vox.70105",
+  "au": [
+   "Haugen",
+   "Nissen-Meyer",
+   "Strand",
+   "Magnussen"
+  ],
+  "ab": "[BACKGROUND AND OBJECTIVES] The safety of varying plasma donation frequencies remains unclear. This non-inferiority randomized controlled trial investigated the effect of plasma donation frequency on total serum protein (TSP), immunoglobulin G (IgG) concentrations, additional biomarkers, adverse events (AEs) and psychological distress. [MATERIALS AND METHODS] In this trial, 120 male donors were randomized into three groups: high-frequency plasma donors (HFPDs, three times every 2 weeks), regular-frequency plasma donors (RFPDs, once every 2 weeks) and a control group (whole blood donation every 3 months). Blood samples were collected biweekly from baseline until the last donation in Week 16 and 4 weeks after the last donation. [RESULTS] HFPDs completed median (range) 21.5 (1-24), RFPDs 8 (1-8) and controls 2 (1-2) donations. HFPDs had lower concentrations of TSP and IgG compared to controls, with a mean difference (95% confidence interval [CI]) of -5.5 g/L (-7.4, -3.6) and -2.8 g/L (-3.8, -1.8), respectively. Within-group analysis revealed significant reductions, which increased with the frequency of donations, in TSP, IgG, IgG subclasses, immunoglobulin M (IgM), immunoglobulin A (IgA), ferritin and haemoglobin. Many of the biomarkers required more than 4 weeks to return to baseline levels. Only mild AEs were reported, and plasma donation frequency had no effect on psychological distress. [CONCLUSION] High- and regular-frequency plasmapheresis substantially reduces concentrations of TSP, IgG and other biomarkers, with greater reductions at higher donation frequencies. Further research is needed to assess the long-term health implications of frequent plasma donation."
+ },
+ "petrella2025": {
+  "pmid": "40802650",
+  "ti": "Accuracy evaluation of smartphone-based GNSS position and speed tracking for ski-slope and safety management.",
+  "jo": "PLoS One",
+  "yr": "2025",
+  "vol": "20",
+  "pg": "e0327896",
+  "doi": "10.1371/journal.pone.0327896",
+  "au": [
+   "Petrella",
+   "Ellenberger",
+   "Gilgien"
+  ],
+  "ab": "Smartphones with integrated global navigation satellite system (GNSS) functionality are increasingly used in various apps beyond communication, including positioning, navigation, and tracking. This study explores the potential of smartphone GNSS data to improve ski slope safety through motion data analysis. Apps such as iSKI, Skitude, Slopes, and Strava measure speeds, distances, and altitude differences, generating valuable data on skiers' movements. These data help ski resorts in planning and accident prevention by identifying high-risk areas based on movement patterns. We compared the accuracy of position and speed data from four apps across four smartphone models (two Android and two iOS) against a differential GNSS (dGNSS) reference system. Data were collected at two ski resorts during the winter of 2022/23, with smartphones recording at 1 Hz and dGNSS at 50 Hz. Analysis focused on downhill runs, excluding initial recording phases and vertical position data. Accuracy was assessed by calculating the Euclidean distance between the time-synchronized smartphone data and dGNSS reference data. High-end smartphones provided more accurate position data, with an average error of approximately 4 m, compared to 6 m for low-end models. Speed data were reliable across all devices, with an average error <1.9 km/h. However, accuracy diminished with increasing speeds and varied based on location-specific environmental factors. Thus, although smartphone position data can evaluate non-exact position-dependent parameters, such as slope utilization and user density, more precise systems, such as dGNSS, are necessary for exact position-dependent evaluations. Speed data derived from cleaned position data are reliable for estimating skier speeds, and data from different apps can be combined if consistent calculation methods are used. Future advances in smartphone technology are expected to enhance data accuracy. Recommendations include using smartphone data in open terrain for better accuracy and exercising caution when interpreting absolute position data for accident prevention or other context-specific analyses."
+ },
+ "li2026ski": {
+  "pmid": "42690225",
+  "ti": "Assessment of energy cost in three winter sports: Alpine skiing, snowboarding, and simulated cross-country skiing.",
+  "jo": "J Int Soc Sports Nutr",
+  "yr": "2026",
+  "vol": "23",
+  "pg": "2722536",
+  "doi": "10.1080/15502783.2026.2722536",
+  "au": [
+   "Li",
+   "Liang",
+   "Sun",
+   "Yun",
+   "Ainsworth",
+   "Liu"
+  ],
+  "ab": "[BACKGROUND] Little is known about the energy costs of recreational skiing, snowboarding, and cross-country skiing activities in young adults. Investigating the intensity of such activities for promoting skiing in public health and exercise contexts is needed. This study measured the heart rate (HR), oxygen uptake (VO2), and respiratory quotient (RQ) of recreational Alpine skiing, snowboarding, and simulated cross-country skiing (roller skiing) in young adults (17-25 y). [METHODS] Three cross-sectional studies were performed. Alpine skiing (study 1, n = 13, 11 males, 2 females) and snowboarding (study 2, n = 13, all males) were performed on a ski slope rated intermediate in difficulty. Each skier completed one run and was guided by a researcher to maintain a common speed. Simulated cross-country skiing (study 3, n = 13, 8 males, 5 females) was performed while the roller skiing on a laboratory treadmill at 0% incline with increasing velocities per stage. Two trials were conducted: free skate (combined V1, V2) and the classic technique. HR was monitored by telemetry. VO2 and RQ were measured by portable indirect calorimetry. METs were computed as VO2 ml.kg-1.min-1 divided by 3.5. [RESULTS] The energy cost in METS for men and women combined was highest for simulated cross-country skiing (free skate, 10.57 ± 0.53; classic, 8.62 ± 0.75) than Alpine skiing (7.76 ± 1.18) and snowboarding (7.38 ± 2.55). RQ was highest for Alpine skiing (0.96 ± 0.10) than other skiing modes (on average, 0.87 to 0.88). Exercise HR was higher in the free skate (164.52 ± 13.58) and Alpine skiing (153.41 ± 20.54) than classic skiing (149.56 ± 12.68) and snowboarding (139.39 ± 41.96). [CONCLUSIONS] Recreational Alpine skiing, snowboarding, and simulated cross-country skiing are vigorous-intensity activities with an energy cost exceeding 6 METs in young adults. This study provides empirical, protocol-specific MET values for these activities, which validated and refined the existing estimates for these activities in the Adult Compendium of Physical Activities, offering an empirical basis for more precise energy expenditure assessment in recreational skiing."
+ },
+ "stoeggl2016": {
+  "pmid": "26957942",
+  "ti": "A Comparison between Alpine Skiing, Cross-Country Skiing and Indoor Cycling on Cardiorespiratory and Metabolic Response.",
+  "jo": "J Sports Sci Med",
+  "yr": "2016",
+  "vol": "15",
+  "pg": "184-95",
+  "doi": "",
+  "au": [
+   "Stöggl",
+   "Schwarzl",
+   "Müller",
+   "Nagasaki",
+   "Stöggl",
+   "Scheiber",
+   "Schönfelder",
+   "Niebauer"
+  ],
+  "ab": "Since physical inactivity especially prevails during winter months, we set out to identify outdoor alternatives to indoor cycling (IC) by comparing the metabolic and cardiorespiratory responses during alpine skiing (AS), cross-country skiing (XCS) and IC and analyse the effects of sex, age and fitness level in this comparison. Twenty one healthy subjects performed alpine skiing (AS), cross-country skiing (XCS), and IC. Oxygen uptake (VO2), total energy expenditure (EE), heart rate (HR), lactate, blood glucose and rate of perceived exertion (RPE) were determined during three 4-min stages of low, moderate and high intensity. During XCS and IC VO2max and EE were higher than during AS. At least 2½ hours of AS are necessary to reach the same EE as during one hour of XCS or IC. HR, VO2, lactate, and RPEarms were highest during XCS, whereas RPEwhole-body was similar and RPElegs lower than during AS and IC, respectively. Weight adjusted VO2 and EE were higher in men than in women while fitness level had no effect. Male, fit and young participants were able to increase their EE and VO2 values more pronounced. Both AS and XCS can be individually tailored to serve as alternatives to IC and may thus help to overcome the winter activity deficit. XCS was found to be the most effective activity for generating a high EE and VO2 while AS was the most demanding activity for the legs. Key pointsDuring cross-country skiing and indoor cycling VO2max and energy expenditure were higher than during alpine skiingApproximately 2½ hours of alpine skiing are necessary to reach the same energy expenditure of one hour of cross-country skiing or indoor cycling.Alpine skiing and cross-country skiing can be individually tailored to serve as sports alternatives in winter to activity deficit.By applying different skiing modes as parallel ski steering, carving long radii and short turn skiing, metabolic and cardiorespiratory response can be increased during alpine skiing.Male, fit and young participants were able to increase their energy expenditure and VO2 more pronounced with an increase in intensity compared with their counterparts."
+ },
+ "gorges2024": {
+  "pmid": "39517670",
+  "ti": "IMU Airtime Detection in Snowboard Halfpipe: U-Net Deep Learning Approach Outperforms Traditional Threshold Algorithms.",
+  "jo": "Sensors (Basel)",
+  "yr": "2024",
+  "vol": "24",
+  "pg": "",
+  "doi": "10.3390/s24216773",
+  "au": [
+   "Gorges",
+   "Davidson",
+   "Boeschen",
+   "Hotho",
+   "Merz"
+  ],
+  "ab": "Airtime is crucial for high-rotation tricks in snowboard halfpipe performance, significantly impacting trick difficulty, the primary judging criterion. This study aims to enhance the detection of take-off and landing events using inertial measurement unit (IMU) data in conjunction with machine learning algorithms since manual video-based methods are too time-consuming. Eight elite German National Team snowboarders performed 626 halfpipe tricks, recorded by two IMUs at the lateral lower legs and a video camera. The IMU data, synchronized with video, were labeled manually and segmented for analysis. Utilizing a 1D U-Net convolutional neural network (CNN), we achieved superior performance in all of our experiments, establishing new benchmarks for this binary segmentation task. In our extensive experiments, we achieved an 80.34% lower mean Hausdorff distance for unseen runs compared with the threshold approach when placed solely on the left lower leg. Using both left and right IMUs further improved performance (83.37% lower mean Hausdorff). For data from an algorithm-unknown athlete (Zero-Shot segmentation), the U-Net outperformed the threshold algorithm by 67.58%, and fine-tuning on athlete-specific (Few-Shot segmentation) runs improved the lower mean Hausdorff to 78.68%. The fine-tuned model detected takeoffs with median deviations of 0.008 s (IQR 0.030 s), landing deviations of 0.005 s (IQR 0.020 s), and airtime deviations of 0.000 s (IQR 0.027 s). These advancements facilitate real-time feedback and detailed biomechanical analysis, enhancing performance and trick execution, particularly during critical events, such as take-off and landing, where precise time-domain localization is crucial for providing accurate feedback to coaches and athletes."
+ },
+ "kranzinger2024": {
+  "pmid": "39024400",
+  "ti": "Development of a simple algorithm to detect big air jumps and jumps during skiing.",
+  "jo": "PLoS One",
+  "yr": "2024",
+  "vol": "19",
+  "pg": "e0307255",
+  "doi": "10.1371/journal.pone.0307255",
+  "au": [
+   "Kranzinger",
+   "Kranzinger",
+   "Martinez Alvarez",
+   "Stöggl"
+  ],
+  "ab": "Jumping is an important task in skiing, snowboarding, ski jumping, figure skating, volleyball and many other sports. In these examples, jumping tasks are a performance criterion, and therefore detailed insight into them is important for athletes and coaches. Therefore, this paper aims to introduce a simple and easy-to-implement jump detection algorithm for skiing using acceleration data from inertial measurement units attached to ski boots. The algorithm uses the average of the absolute vertical accelerations of the two boots. We provide results for different parameter settings of the algorithm and two types of jumps: Big Air jumps and jumps during skiing. The latter are divided into small (time of flight < 500 ms) and medium (time of flight ≥ 500 ms) jumps. The algorithm detects 100% of Big Air, 94% of medium and 44% of small jumps. In addition, the settings with the highest detection rates also have the highest number of overdetected jumps. To resolve this conflict, a penalty-adjusted score that considers the number of overdetected jumps in the final performance analysis is proposed."
+ },
+ "russell2007": {
+  "pmid": "17414485",
+  "ti": "The effect of wrist guards on wrist and arm injuries among snowboarders: a systematic review.",
+  "jo": "Clin J Sport Med",
+  "yr": "2007",
+  "vol": "17",
+  "pg": "145-50",
+  "doi": "10.1097/JSM.0b013e31803f901b",
+  "au": [
+   "Russell",
+   "Hagel",
+   "Francescutti"
+  ],
+  "ab": "[OBJECTIVE] To systematically review studies that examined the effectiveness of wrist guards in preventing wrist injuries among snowboarders. [DATA SOURCE] MEDLINE (1966-March 2005), EMBASE (1988-March 2005), Cochrane (2005 Issue 1), Sport Discus (1975-March 2005) were searched using variations of the term \"snowboard.\" PubMED was searched for the year 2005 to capture any recently published studies not yet indexed in MEDLINE. The reference lists of included studies and conference proceedings were also searched. [STUDY SELECTION] Studies were included if the number of wrist injuries between wrist guarded and unguarded snowboarders could be ascertained. Randomized controlled trials (RCTs), cohort studies, and case-control studies were included. Six studies were included. [DATA EXTRACTION] Information regarding study design, patient characteristics, wrist guard characteristics, data source (for cohort and case-control studies), and results (type and severity of injury, compliance, and adverse events) were extracted. Data were extracted by one reviewer and checked by a second reviewer. [DATA SYNTHESIS] Data from RCTs and cohort studies were expressed as relative risks with odds ratios presented for case-control studies. The risk of wrist injury (RR: 0.23; 95% CI: 0.13, 0.41), wrist fracture (RR: 0.29; 95% CI: 0.10, 0.87), and wrist sprain (RR: 0.17; 95% CI: 0.07, 0.41) was significantly reduced with the use of wrist guards. Among the case-control studies, wrist guards significantly lowered the odds of sustaining a wrist injury (OR: 0.46; 95% CI: 0.35, 0.62). In an RCT, the risk ratio suggested wrist guards protect the shoulder (RR: 0.22; 95% CI: 0.01, 4.60). Nonexperimental data suggested the possibility that wrist guards may increase the risk of finger and elbow-shoulder injuries. [CONCLUSIONS] Wrist guards reduce the risk of wrist injuries among snowboarders. For every 50 snowboarders who were a wrist guard, one wrist injury will be averted. Future research should focus on determining the optimal type of wrist guard and if they increase the risk of other upper extremity injuries."
+ },
+ "russell2010": {
+  "pmid": "20123800",
+  "ti": "The effect of helmets on the risk of head and neck injuries among skiers and snowboarders: a meta-analysis.",
+  "jo": "CMAJ",
+  "yr": "2010",
+  "vol": "182",
+  "pg": "333-40",
+  "doi": "10.1503/cmaj.091080",
+  "au": [
+   "Russell",
+   "Christie",
+   "Hagel"
+  ],
+  "ab": "[BACKGROUND] The prevention of head injuries in alpine activities has focused on helmets. However, no systematic review has examined the effect of helmets on head and neck injuries among skiers and snowboarders. [METHODS] We searched electronic databases, conference proceedings and reference lists using a combination of the key words \"head injury or head trauma,\" \"helmet\" and \"skiing or snowboarding.\" We included studies that used a control group; compared skiers or snowboarders with and without helmets; and measured at least one objectively quantified outcome (e.g., head injury, and neck or cervical injury). [RESULTS] We included 10 case-control, 1 case-control/case-crossover and 1 cohort study in our analysis. The pooled odds ratio (OR) indicated that skiers and snowboarders with a helmet were significantly less likely than those without a helmet to have a head injury (OR 0.65, 95% confidence interval [CI] 0.55-0.79). The result was similar for studies that used controls without an injury (OR 0.61, 95% CI 0.36-0.92), those that used controls with an injury other than a head or neck injury (OR 0.63, 95% CI 0.52-0.80) and studies that included children under the age of 13 years (OR 0.41, 95% CI 0.27-0.59). Helmets were not associated with an increased risk of neck injury (OR 0.89, 95% CI 0.72-1.09). [INTERPRETATION] Our findings show that helmets reduce the risk of head injury among skiers and snowboarders with no evidence of an increased risk of neck injury."
+ },
+ "brunner2015": {
+  "pmid": "26121670",
+  "ti": "Factors Associated with the Perception of Speed among Recreational Skiers.",
+  "jo": "PLoS One",
+  "yr": "2015",
+  "vol": "10",
+  "pg": "e0132002",
+  "doi": "10.1371/journal.pone.0132002",
+  "au": [
+   "Brunner",
+   "Ruedl",
+   "Kopp",
+   "Burtscher"
+  ],
+  "ab": "[BACKGROUND] Skiers have to differ between slow to moderate and fast skiing speed to determine their skiing style according to the ISO 11088 standard for setting binding release values. Despite existing evidence that males ski significantly faster than females, no sex-specific factor was inserted into the ISO 11088 standard. [OBJECTIVE] To evaluate factors potentially associated with the perception of individual skiing speed among recreational skiers. [METHODS] Skiing speeds of 416 adult skiers (62% males,) were measured with a radar speed gun. Skiers were interviewed about their age, sex, skill level, risk taking behaviour and helmet use. Finally, skiers had to rate their perceived speed on one out of three speed categories (fast, moderate, slow). [RESULTS] The measured mean speed of this cohort was 48.2±14.3 km/h (30.0±8.9 mph). A total of 32%, 52%, and 16% of skiers perceived their actual speed as fast, moderate and slow, respectively. Mean speed differed significantly between the 3 speed categories with a mean of about 53.5±13.7 km/h (33.2±8.5 mph) for fast, 47.6±14.0 km/h (29.6±8.7 mph) for moderate, and 39.4±12.2 km/h (24.5±7.6 mph) for slow skiing, respectively. Sex (η2 = .074), skill level (η2 = .035) and risk taking behavior (η2 = .033) showed significant differences of skiing speeds with regard to the 3 categories of speed perception (all p < .001) while age groups and ski helmet use did not. Males, more skilled skiers and risky skiers perceived their actual speed as fast, moderate and slow, when skiing up to 10 km/h (6 mph) faster compared to females, less skilled and cautious skiers. [CONCLUSION] The perception of skiing speed as fast, moderate or slow depends on sex, skill level, and risk taking behaviour. These findings should be considered when discussing the introduction of a sex factor into the ISO 11088 standard for setting binding release values."
+ },
+ "pfas2022": {
+  "pmid": "35394514",
+  "ti": "Effect of Plasma and Blood Donations on Levels of Perfluoroalkyl and Polyfluoroalkyl Substances in Firefighters in Australia: A Randomized Clinical Trial.",
+  "jo": "JAMA Netw Open",
+  "yr": "2022",
+  "vol": "5",
+  "pg": "e226257",
+  "doi": "10.1001/jamanetworkopen.2022.6257",
+  "au": [
+   "Gasiorowski",
+   "Forbes",
+   "Silver",
+   "Krastev",
+   "Hamdorf",
+   "Lewis",
+   "Tisbury",
+   "Cole-Sinclair",
+   "Lanphear",
+   "Klein",
+   "Holmes",
+   "Taylor"
+  ],
+  "ab": "[IMPORTANCE] Elevated levels of blood perfluoroalkyl and polyfluoroalkyl substances (PFASs) have been associated with a range of adverse health outcomes. Firefighters have been exposed to PFASs in firefighting foams and have previously been shown to have higher PFAS levels in blood samples than the general population. No interventions have been shown to reduce PFAS levels. [OBJECTIVE] To examine the effect of blood or plasma donations on PFAS levels in firefighters in Australia. [DESIGN, SETTING, AND PARTICIPANTS] This 52-week, open-label, randomized clinical trial enrolled participants from May 23 to August 23, 2019. Participants were 285 Fire Rescue Victoria staff or contractors with serum levels of perfluorooctane sulfonate (PFOS) of 5 ng/mL or more who were eligible to donate blood, had not donated blood in the 3 months prior to randomization, and were able to provide written informed consent. Analysis was performed on an intention-to-treat basis from May to July 2021. [INTERVENTIONS] Firefighters with baseline PFOS levels of 5 ng/mL or more were randomly assigned to donate plasma every 6 weeks for 12 months, donate blood every 12 weeks for 12 months, or be observed only. [MAIN OUTCOMES AND MEASURES] The primary end points were changes in the serum PFOS and perfluorohexane sulfonic acid (PFHxS) levels after 12 months of plasma or blood donations or after observation only. Secondary end points included changes in serum PFAS levels from week 52 to week 64, changes in other PFASs, and changes in complete blood count, biochemistry, thyroid function, and lipid profile from screening to week 52. [RESULTS] A total of 285 firefighters (279 men [97.9%]; mean [SD] age, 53.0 [8.4] years) were enrolled; 95 were randomly assigned to donate plasma, 95 were randomly assigned to donate blood, and 95 were randomly assigned to be observed. The mean level of PFOS at 12 months was significantly reduced by plasma donation (-2.9 ng/mL; 95% CI, -3.6 to -2.3 ng/mL; P < .001) and blood donation (-1.1 ng/mL; 95% CI, -1.5 to -0.7 ng/mL; P < .001) but was unchanged in the observation group. The mean level of PFHxS was significantly reduced by plasma donation (-1.1 ng/mL; 95% CI, -1.6 to -0.7 ng/mL; P < .001), but no significant change was observed in the blood donation or observation groups. Analysis between groups indicated that plasma donation had a larger treatment effect than blood donation, but both were significantly more efficacious than observation in reducing PFAS levels. [CONCLUSIONS AND RELEVANCE] Plasma and blood donations caused greater reductions in serum PFAS levels than observation alone over a 12-month period. Further research is needed to evaluate the clinical implications of these findings. [TRIAL REGISTRATION] anzctr.org.au Identifier: ACTRN12619000204145."
+ },
+ "mortier2024": {
+  "pmid": "37997609",
+  "ti": "Effects of plasmapheresis frequency on health status and exercise performance in men: A randomized controlled trial.",
+  "jo": "Vox Sang",
+  "yr": "2024",
+  "vol": "119",
+  "pg": "134-143",
+  "doi": "10.1111/vox.13569",
+  "au": [
+   "Mortier",
+   "Khoudary",
+   "van Dooslaer de Ten Ryen",
+   "Lannoy",
+   "Benoit",
+   "Antoine",
+   "Copine",
+   "Van Remoortel",
+   "Vandekerckhove",
+   "Compernolle",
+   "Deldicque"
+  ],
+  "ab": "[BACKGROUND AND OBJECTIVES] Most research studies on the effects of repeated plasma donation are observational with different study limitations, resulting in high uncertainty on the link between repeated plasma donation and health consequences. Here, we prospectively investigated the safety of intensive or less intensive plasma donation protocols. [MATERIALS AND METHODS] Sixty-three male subjects participated in this randomized controlled trial and were divided into low-frequency (LF, once/month, n = 16), high-frequency (HF, three times/month, n = 16), very high-frequency (VHF, two times/week, n = 16) and a placebo (P, once/month, n = 15) groups. Biochemical, haematological, clinical, physiological and exercise-related data were collected before (D0), after 1½ months (D42) and after 3 months (D84) of donation. [RESULTS] In VHF, red blood cells, haemoglobin and haematocrit levels decreased while reticulocyte levels increased from D0 to D84. In both HF and VHF, plasma ferritin levels were lower at D42 and D84 compared to D0. In VHF, plasma levels of albumin, immunoglobulin G (IgG), immunoglobulin A (IgA) and immunoglobulin M (IgM) dropped from D0 to D42 and remained lower at D84 than at D0. In HF, plasma IgG, IgA and IgM were lower at D42, and IgG and IgM were lower at D84, compared to D0. Few adverse events were reported in HF and VHF. Repeated plasma donation had no effect on blood pressure, body composition or exercise performance. [CONCLUSION] VHF plasmapheresis may result in a large reduction in ferritin and IgG levels. HF and VHF plasmapheresis may result in little to no difference in other biochemical, haematological, clinical, physiological and exercise-related parameters."
+ },
+ "ziegler2015": {
+  "pmid": "25512178",
+  "ti": "Time course for the recovery of physical performance, blood hemoglobin, and ferritin content after blood donation.",
+  "jo": "Transfusion",
+  "yr": "2015",
+  "vol": "55",
+  "pg": "898-905",
+  "doi": "10.1111/trf.12926",
+  "au": [
+   "Ziegler",
+   "Grand",
+   "Stangerup",
+   "Nielsen",
+   "Dela",
+   "Magnussen",
+   "Helge"
+  ],
+  "ab": "[BACKGROUND] It is widely accepted that blood donation negatively affects endurance performance, but data on physical recovery after a standard blood donation are scarce. This study aimed to elucidate the temporary impact of blood donation on endurance performance, measured as peak oxygen uptake (VO2peak ) and time trial (TT) performance. [STUDY DESIGN AND METHODS] VO2peak , TT performance, blood, iron, and anthropometric variables were determined before (baseline) and 3, 7, 14, and 28 days after blood donation in 19 healthy men. [RESULTS] VO2peak was reduced by 6.5% from 49.7 ± 2 mL/kg/min at baseline to 46.3 ± 2 mL/kg/min on Day 3 (p < 0.001), and TT performance was reduced by 5.2% from 13:31 ± 00:42 to 14:13 ± 00:50 min:sec (p < 0.001). Both VO2peak and TT performance were back to baseline 14 days after blood donation. Blood hemoglobin (Hb) concentration declined 7.9% from 9.3 ± 0.11 mmol/L at baseline to 8.6 ± 0.1 mmol/L on Day 3 (p < 0.001) and was not different from baseline 28 days after blood donation. The hematocrit (Hct) was reduced from 43.8 ± 0.5% at baseline to 40.6 ± 0.6% on Day 3 (p < 0.001). On Day 28 Hct was 42.8 ± 0.5% and still reduced below baseline (p = 0.028). Ferritin concentration was reduced 46% from 113 ± 23 μg/L at baseline to a minimum of 61 ± 14 μg/L on Day 14 (p = 0.008). [CONCLUSION] The individual recovery was variable, but physical performance was recovered 14 days after a standard blood donation, despite blood Hb concentration remaining lower than at baseline."
  }
 }

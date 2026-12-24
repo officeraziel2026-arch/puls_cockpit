@@ -30,9 +30,9 @@ const dailyBase=()=>{const t=TD();return t.use?t.base:palBase()};
 const kcalTarget=d=>Math.round(Math.max(bmr(),dailyBase()+(d?.tk||0)+(+P().goal||0)));
 /* DGE: bei Übergewicht zählt das Normalgewicht; mit Krafttraining rechne ich bis BMI 30 mit dem echten Gewicht */
 function protKg(){const kg=+P().kg||75,h=(+P().cm||175)/100,lim=(+P().prot>=1.2?30:25)*h*h;return Math.min(kg,lim)}
-const protTarget=()=>Math.round((+P().prot||.8)*protKg());
+const protTarget=k=>Math.round((+P().prot||.8)*protKg()+(k?spProt(k):0));
 /* DGE: 35 ml je kg am Tag (ab 51: 30 ml), davon kommen rund 1,2 l aus Essen und Stoffwechsel. Dazu 0,6 l je Stunde Training (ACSM: 0,4–0,8 l) */
-function waterGoal(d=day()){const kg=+P().kg||75,old=(+P().age||30)>=51,b=cl(old?30*kg-1020:35*kg-1190,1000,2600),ex=(d.w||[]).reduce((a,e)=>a+(e.dur||0),0);return Math.round((b+Math.min(ex/60*600,1800))/50)*50}
+function waterGoal(d=day()){const kg=+P().kg||75,old=(+P().age||30)>=51,b=cl(old?30*kg-1020:35*kg-1190,1000,2600),ex=(d.w||[]).reduce((a,e)=>a+(e.dur||0),0);return Math.round((b+Math.min(ex/60*600,1800)+(d.sp?.ml||0))/50)*50}
 function rmssd(a){const c=[];for(let i=1;i<a.length;i++){const p=a[i-1],q=a[i];if(p>300&&p<2000&&q>300&&q<2000&&Math.abs(q-p)<.2*p)c.push((q-p)**2)}return c.length>=20?Math.sqrt(mean(c)):null}
 function recov(e,to=today(),m){const b=base(to,m||e.hm),zs=[];if(e.hrv)zs.push([.5,cl((Math.log(e.hrv)-b.hM)/b.hS,-3,3)]);if(e.rhr)zs.push([.25,cl((b.rM-e.rhr)/b.rS,-3,3)]);if(e.sl!=null)zs.push([.25,cl((e.sl/(+P().sleep||8)-.9)/.1,-3,2)]);
  if(!zs.length)return null;const w=zs.reduce((s,x)=>s+x[0],0);return cl(Math.round(60+20*zs.reduce((s,x)=>s+x[0]*x[1],0)/w),1,99)}
