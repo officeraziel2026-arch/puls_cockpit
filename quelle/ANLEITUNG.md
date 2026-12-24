@@ -7,6 +7,8 @@ Für Claude (oder jeden, der weiterbaut). Der Besitzer schreibt auf Deutsch, was
 - Repository: `officeraziel2026-arch/puls_cockpit`, Zweig `main`.
 - Adresse: https://officeraziel2026-arch.github.io/puls_cockpit/ (GitHub Pages, Zweig `main`, Ordner `/ (root)`).
 
+- Google-Zugang für das Armband: Projekt `pulscockpit` in der Google Cloud Console. Startseite ist die Adresse oben, Datenschutzerklärung `…/datenschutz.html` (Vorlage `quelle/src/datenschutz.html`). Ändert sich, welche Daten die App wohin schickt, dann auch diese Seite anpassen.
+
 ## Aufbau des Repositorys
 
 - **Hauptordner**: die fertige App, so wie GitHub Pages sie ausliefert. Nie von Hand ändern.

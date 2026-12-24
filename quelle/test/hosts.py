@@ -38,7 +38,7 @@ async def main():
                     k=await pg.evaluate("caches.keys().then(async k=>{if(!k.length)return 0;const c=await caches.open(k[0]);return (await c.keys()).length})")
                     if k>=11: break
                     await pg.wait_for_timeout(200)
-                ok(n+'alles im Offline-Speicher',k==11,k);await pg.wait_for_timeout(500);await pg.reload();await pg.wait_for_timeout(700);ok(n+'läuft',await pg.is_visible('#obS h1'))
+                ok(n+'alles im Offline-Speicher',k==12,k);await pg.wait_for_timeout(500);await pg.reload();await pg.wait_for_timeout(700);ok(n+'läuft',await pg.is_visible('#obS h1'))
                 s.shutdown();s.server_close();await pg.close();pg=await c.new_page()
                 try: await pg.goto(U,timeout=8000);await pg.wait_for_timeout(900);v=await pg.is_visible('#obS h1')
                 except Exception as x: v=False;print('   ',str(x)[:160])

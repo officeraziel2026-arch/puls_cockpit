@@ -14,10 +14,11 @@ async def main():
         b,c,e=await ctx(p);await c.add_init_script(seed_js(mkseed(days=6)));pg=await c.new_page();U='http://localhost:8765/up/';await pg.goto(U);J=lambda x:pg.evaluate("c=>{const r=__T(c);return r===undefined?null:r}",x);W=pg.wait_for_timeout
         for _ in range(100):
             n=await pg.evaluate("caches.keys().then(async k=>k.length?(await(await caches.open(k[0])).keys()).length:0)")
-            if n>=11: break
+            if n>=12: break
             await W(100)
-        ok('alles im Offline-Speicher',n>=11,n);print('   ',await pg.evaluate("caches.keys()"));await c.set_offline(True);await pg.reload();await W(900);ok('startet ohne Internet',await pg.is_visible('#hRings') and 'Mika' in await pg.inner_text('#hHi'),await pg.inner_text('body'));f=await pg.evaluate("document.fonts.check('20px \"Instrument Serif\"')&&document.fonts.check('16px \"Instrument Sans\"')");ok('Schriften offline',f)
+        ok('alles im Offline-Speicher',n>=12,n);print('   ',await pg.evaluate("caches.keys()"));await c.set_offline(True);await pg.reload();await W(900);ok('startet ohne Internet',await pg.is_visible('#hRings') and 'Mika' in await pg.inner_text('#hHi'),await pg.inner_text('body'));f=await pg.evaluate("document.fonts.check('20px \"Instrument Serif\"')&&document.fonts.check('16px \"Instrument Sans\"')");ok('Schriften offline',f)
         await pg.tap('a[data-s=essen]');await pg.tap('[data-go=search]');await W(900);await pg.fill('#q','karpfen');await W(400);ok('große Lebensmittelsuche offline',len(await pg.inner_text('#results'))>30,await pg.inner_text('#results'));await pg.keyboard.press('Escape');await W(200);z=await pg.evaluate("__T('zxLoad()').then(()=>true,e=>String(e))");ok('Strichcode-Leser offline',z is True,z);await pg.fill('body #q','x') if False else None
+        await pg.goto(U+'datenschutz.html');ok('Datenschutzseite, auch offline',await pg.inner_text('h1')=='Datenschutz' and await pg.evaluate("document.fonts.check('46px \"Instrument Serif\"')"),await pg.inner_text('body'));await pg.tap('a.z');await W(900);ok('und zurück zur App',await pg.is_visible('#hRings'))
         await c.set_offline(False)
         # neue Version
         put('bbbbbb');await pg.reload();k=[]

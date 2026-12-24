@@ -44,7 +44,7 @@ for nm,t in(('App','{\n'+js+'\n}'),('Shim',rd(S+'shim.js'))):
 cl=put(put(page,'<!--HEAD-->',head_cl),'/*FONTS*/\n','')+'\n'+body+'</body>\n</html>\n'
 open(C+'index.html','w',encoding='utf-8').write(cl);shutil.copy(R+'data/bls.json',C+'bls.json')
 # App
-shim=rd(S+'shim.js');ver=time.strftime('%Y.%m.%d')+'-'+hashlib.sha1((page+js+shim+rd(R+'data/bls.json')+rd(R+'build.py')).encode()).hexdigest()[:6]
+shim=rd(S+'shim.js');ver=time.strftime('%Y.%m.%d')+'-'+hashlib.sha1((page+js+shim+rd(S+'datenschutz.html')+rd(R+'data/bls.json')+rd(R+'build.py')).encode()).hexdigest()[:6]
 app=put(put(page,'<!--HEAD-->',head_app),'/*FONTS*/',FF('sans.woff2','serif.woff2','serif-i.woff2'))+'\n<script>\n'+put(shim,'/*VERSION*/',ver)+'\n</script>\n'+body+'</body>\n</html>\n'
 for f in glob.glob(A+'*'): os.remove(f)
 open(A+'index.html','w',encoding='utf-8').write(app)
@@ -54,9 +54,10 @@ for _,_,n in spl:
     for m in('light','dark'): shutil.copy(R+f'assets/start-{n}-{m}.png',A)
 man={"id":"./","name":"Puls-Cockpit","short_name":"Cockpit","description":DESC,"lang":"de","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#ffffff","theme_color":"#8e1029","categories":["health","fitness"],"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
  "shortcuts":[{"name":"Essen eintragen","url":"./#essen"},{"name":"Erholung","url":"./#erholung"},{"name":"Training","url":"./#training"}]}
+shutil.copy(S+'datenschutz.html',A)
 open(A+'manifest.webmanifest','w',encoding='utf-8').write(json.dumps(man,ensure_ascii=False,indent=1))
 open(A+'sw.js','w',encoding='utf-8').write(r'''/* Offline-Start: alles liegt im Speicher des iPhones, neue Versionen laden im Hintergrund */
-const VER='%s',V='pc-'+VER,CORE=['./','manifest.webmanifest','sans.woff2','serif.woff2','serif-i.woff2','icon-180.png','icon-192.png'],BIG=['bls.json','zxing.js','zxing.wasm','icon-512.png'];
+const VER='%s',V='pc-'+VER,CORE=['./','manifest.webmanifest','sans.woff2','serif.woff2','serif-i.woff2','icon-180.png','icon-192.png'],BIG=['bls.json','zxing.js','zxing.wasm','icon-512.png','datenschutz.html'];
 /* Manche Anbieter leiten index.html auf / um. Weitergeleitete Antworten lehnt Safari beim Start aus dem Speicher ab, darum werden sie neu verpackt. */
 const load=async(c,u)=>{const r=await fetch(u,{cache:'reload'});if(!r.ok)throw new Error(u+' '+r.status);
  /* Liefert der Anbieter noch die alte Seite aus seinem Zwischenspeicher, lieber später nochmal versuchen */
@@ -66,7 +67,8 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{awa
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pc-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
- if(r.mode==='navigate'){e.respondWith(caches.open(V).then(c=>c.match('index.html')).then(m=>m||fetch(r)));return}
+ /* alles öffnet die App, nur die Datenschutzseite ist eine eigene */
+ if(r.mode==='navigate'&&!u.pathname.endsWith('/datenschutz.html')){e.respondWith(caches.open(V).then(c=>c.match('index.html')).then(m=>m||fetch(r)));return}
  e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(x=>{if(x.ok&&x.status===200&&!/html/.test(x.headers.get('content-type')||''))c.put(r,x.clone());return x}))))});
 '''%ver)
 open(A+'.nojekyll','w').write('')
