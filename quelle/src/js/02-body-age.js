@@ -31,4 +31,4 @@ function ageModel(){const b=P().ba||{},av=autoVals(),a=+P().age||30,R=[],own=k=>
  const rh=g('rhr');add('Ruhepuls',rh,`${nf(rh)} pro Minute`,'60',rh!=null&&1.13**((Math.max(rh,45)-60)/10),1);
  const kg=+P().kg,cm=+P().cm,bm=kg&&cm?kg/(cm/100)**2:null,bd=bodyNow(),fmi=bm&&bd.bf!=null&&!bd.est&&Date.now()-bd.b.t<180*864e5?bm*bd.bf/100:null;
  if(fmi!=null)add('Körperfett (FMI)',fmi,`${nf(fmi,1)} kg Fett je m²`,`bis ${fem()?9:6}`,fmiHR(fmi),1);else add('Körperbau (BMI)',bm,nf(bm,1),'20–25',bm!=null&&bmiHR(bm),1);
- const have=R.filter(r=>!r.miss).length,sum=cl(R.reduce((s,r)=>s+r.d,0),-15,15);return{R,av,have,sum,ba:a+sum,a}}
+ /* ohne Profil wäre es das Alter eines Durchschnittsmenschen, also keins zeigen */const np=APP&&!P().set,have=np?0:R.filter(r=>!r.miss).length,sum=cl(R.reduce((s,r)=>s+r.d,0),-15,15);return{R,av,have,sum,ba:a+sum,a,np}}

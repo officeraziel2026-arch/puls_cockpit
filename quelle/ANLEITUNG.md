@@ -43,4 +43,5 @@ Voraussetzungen: Python mit `playwright` (Chromium und WebKit), `pillow`, `numpy
 - Tests greifen über `window.__T("Ausdruck")` in die App; das gibt es nur in der Testfassung.
 - Körperfett-Ziele, Kalorien und Nahrungsergänzung haben bewusste Untergrenzen und Obergrenzen (`FLOOR`, `kcalTarget`, `UL`). Nicht aufweichen.
 - Zahlen und Aussagen brauchen eine Quelle in `studies_src.py`, mit ehrlicher Genauigkeit.
-- Nie auf einem echten iPhone, mit echtem Armband oder echtem Google-Zugang geprüft, solange hier nichts anderes steht.
+- Übertragung vom Computer (`34-uebertragen.js`): Der QR-Code ist `<Adresse>#pc1=Client-ID~Client-Secret~KI-Schlüssel~Google-Anmeldung`. Gelesen wird er nur vom Scanner in der App oder über „Kopierten Code einfügen“. Öffnet jemand die Adresse direkt (iPhone-Kamera), erklärt die App nur den Weg und übernimmt nichts, damit kein fremder Link Zugänge austauschen kann.
+- Am 24.12.2026 mit echtem Google-Zugang und echten Werten vom Fitbit Air geprüft (Chrome am Computer, alle Datenarten ohne Fehler). Auf einem echten iPhone und mit echtem KI-Schlüssel ist hier noch nichts geprüft.

@@ -34,7 +34,7 @@ Die App prüft beim Öffnen, ob es eine neue Version gibt, sichert vorher alles 
 
 - **KI (freiwillig, kostenlos):** Mehr → KI. Einmal einen Schlüssel auf aistudio.google.com/apikey erstellen und einfügen. Ohne Schlüssel laufen Suche, Strichcode, Kamera-Puls, Tagesplan und alle Auswertungen trotzdem.
 - **Fitbit Air (freiwillig, kostenlos):** Mehr → Armband. Einmalig etwa zehn Minuten, danach kommen Schlaf, HRV, Puls, Schritte und Trainings von allein aus Google Health.
-- **Am Computer einrichten:** Dieselbe Adresse am Computer öffnen, dort die Zugänge eintragen und per QR-Code aufs iPhone holen.
+- **Am Computer einrichten:** Dieselbe Adresse am Computer öffnen, dort die Zugänge eintragen und bei Google anmelden. Danach alles mit einem QR-Code aufs iPhone holen, gescannt in der App, nicht mit der Kamera.
 
 ## Daten
 
