@@ -1,8 +1,7 @@
 /* ---------- Erholung ---------- */
-$('jr').innerHTML=JT.map(([k,n])=>`<label class="chk"><input type="checkbox" id="j_${k}"> ${n}</label>`).join('');
 const t2m=v=>{const m=/^(\d{1,2}):(\d{2})/.exec(v||'');return m?+m[1]*60+ +m[2]:null},m2t=m=>m==null?'':String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(Math.round(m)%60).padStart(2,'0');
 const bedH=(a,b)=>a==null||b==null?null:((b-a+1440)%1440)/60;
-function fillRec(){const d=day(),au=!!d.ra&&!L.recM;$('recForm').classList.toggle('auto',au);$('recT').textContent=au?'Was war gestern?':'Morgen-Check';$('recA').hidden=!au;$('bRec').textContent=au?'Speichern':'Erholung berechnen';$('recMan').hidden=!d.ra;$('recMan').textContent=au?'Werte von Hand ändern':'Automatische Werte behalten';$('fRhr').value=d.rhr??'';$('fHrv').value=d.hrv!=null?Math.round(d.hrv):'';$('fSl').value=d.sl!=null?nf(d.sl,1):'';$('fBt').value=m2t(d.bt);$('fWt').value=m2t(d.wt);for(const[k]of JT)$('j_'+k).checked=!!d.j?.includes(k);L.hm=d.hm||'';$('recMsg').textContent=''}
+function fillRec(){const d=day(),au=!!d.ra&&!L.recM;$('recForm').classList.toggle('auto',au);$('recT').textContent=au?'Was war gestern?':'Morgen-Check';$('recA').hidden=!au;$('bRec').textContent=au?'Speichern':'Erholung berechnen';$('recMan').hidden=!d.ra;$('recMan').textContent=au?'Werte von Hand ändern':'Automatische Werte behalten';$('fRhr').value=d.rhr??'';$('fHrv').value=d.hrv!=null?Math.round(d.hrv):'';$('fSl').value=d.sl!=null?nf(d.sl,1):'';$('fBt').value=m2t(d.bt);$('fWt').value=m2t(d.wt);drawJr();L.hm=d.hm||'';$('recMsg').textContent=''}
 /* Schlafdauer aus Einschlaf- und Aufwachzeit vorschlagen: rund 10 % der Bettzeit ist man wach (Schlafeffizienz gesunder Erwachsener etwa 90 %) */
 for(const id of['fBt','fWt'])$(id).addEventListener('change',()=>{const h=bedH(t2m($('fBt').value),t2m($('fWt').value));if(h&&h>2&&h<16&&(!$('fSl').value||$('fSl').dataset.auto)){$('fSl').value=nf(h*.9,1);$('fSl').dataset.auto='1'}});
 $('fSl').addEventListener('input',()=>{delete $('fSl').dataset.auto});
@@ -18,7 +17,7 @@ $('bRec').onclick=()=>{const m=$('recMsg'),R=[['fRhr','rhr',30,120,'Ruhepuls bit
  for(const[id,k,a,b,t]of R){const raw=$(id).value.trim(),v=pn(raw);if(raw!==''&&(v==null||v<a||v>b)){m.textContent=t;$(id).focus();return}e[k]=v}
  e.bt=t2m($('fBt').value);e.wt=t2m($('fWt').value);if(e.rhr==null&&e.hrv==null&&e.sl==null){m.textContent='Trag mindestens einen Wert ein.';return}
  const d=day(),same=d.ra&&[['rhr',.6],['hrv',.6],['sl',.06]].every(([f,t])=>e[f]==null?d[f]==null:d[f]!=null&&Math.abs(e[f]-d[f])<=t);if(same)for(const f of['rhr','hrv','sl'])if(d[f]!=null)e[f]=d[f];
- e.hm=same?d.hm||'n':L.hm||d.hm||'n';d.j=JT.filter(([k])=>$('j_'+k).checked).map(([k])=>k);const r=setMorning(today(),e,same);m.textContent='';L.recM=false;fillRec();haptic();toast(same?'Gespeichert':`Erholung ${r} %: ${recWord(r)}`);render();$('recRes').scrollIntoView({behavior:'smooth',block:'center'})};
+ e.hm=same?d.hm||'n':L.hm||d.hm||'n';d.j=JL().filter(([k])=>$('j_'+k)?.checked).map(([k])=>k);const r=setMorning(today(),e,same);m.textContent='';L.recM=false;fillRec();haptic();toast(same?'Gespeichert':`Erholung ${r} %: ${recWord(r)}`);render();$('recRes').scrollIntoView({behavior:'smooth',block:'center'})};
 const HMT={n:'Nachtwert',k:'Kamera',b:'Bluetooth-Messung'};
 function drawRec(){const d=day(),b=base(),n=Math.max(b.nr,b.nh),cal=n<4?`<p class="sm mut" style="margin:10px 0 0">Lernphase: ${n} von 4 Vergleichstagen. Bis dahin vergleiche ich mit groben Durchschnittswerten deines Alters.</p>`:'';
  $('bMeas').hidden=!btOk()&&L.mode==='off';$('bPpg').hidden=!camOk();

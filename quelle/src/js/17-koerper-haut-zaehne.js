@@ -26,7 +26,7 @@ function drawBody(){const B=bodyNow(),tile=(l,v,u,s)=>`<div><div class="sm mut">
  else{const kg=B.tr?.m||B.kg,lb=kg*(1-B.bf/100),tk=lb/(1-t/100),loss=kg-tk;
   if(loss<=.3)h=`<p><b>Ziel ${nf(t)} % erreicht.</b> Jetzt halten: Kalorien auf Erhalt, Eiweiß und Krafttraining beibehalten.</p>`;
   else{const ek=kcalPerKg(),rate=Math.min(.007*kg,500*7/ek),wk=Math.ceil(loss/rate),def=Math.round(rate*ek/7/10)*10;
-   h=`<p><b>Ziel ${nf(t)} %</b>${g<fl?` <span class="mut">(${nf(g)} % liegt unter der gesunden Untergrenze, ich rechne mit ${fl} %)</span>`:''}: ${nf(tk,1)} kg bei gleicher Magermasse, also etwa <b>${nf(loss,1)} kg Fett</b> weniger.</p><p>Bei ${noZ(nf(rate,2))} kg pro Woche (rund ${nf(def)} kcal weniger am Tag) dauert das etwa <b>${wk} ${wk===1?'Woche':'Wochen'}</b>. Rund 0,7 % des Gewichts pro Woche schützt die Muskeln besser als schnelles Abnehmen (Garthe 2011).</p><p class="sm mut">Dazu Eiweiß ab 1,6 g pro kg (Morton 2018), 2–3× pro Woche Krafttraining und 7–9 h Schlaf.</p>${+P().goal<0?'':`<button id="bDef" data-def="${def>=375?-500:-250}">Kalorienziel auf Abnehmen stellen</button>`}`}}
+   h=`<p><b>Ziel ${nf(t)} %</b>${g<fl?` <span class="mut">(${nf(g)} % liegt unter der gesunden Untergrenze, ich rechne mit ${fl} %)</span>`:''}: ${nf(tk,1)} kg bei gleicher Magermasse, also etwa <b>${nf(loss,1)} kg Fett</b> weniger.</p><p>Bei ${noZ(nf(rate,2))} kg pro Woche (rund ${nf(def)} kcal weniger am Tag) dauert das etwa <b>${wk} ${wk===1?'Woche':'Wochen'}</b>. Rund 0,7 % des Gewichts pro Woche schützt die Muskeln besser als schnelles Abnehmen (Garthe 2011).</p>${(z=>z?`<p>${z}</p>`:'')(kgZt(kgZiel()))}<p class="sm mut">Dazu Eiweiß ab 1,6 g pro kg (Morton 2018), 2–3× pro Woche Krafttraining und 7–9 h Schlaf.</p>${+P().goal<0?'':`<button id="bDef" data-def="${def>=375?-500:-250}">Kalorienziel auf Abnehmen stellen</button>`}`}}
  $('bGoal').innerHTML=h;
  const rows=S.body.log.slice(L.bAll?-60:-4).reverse();
  $('bHist').innerHTML=rows.length?`<ul class="log">${rows.map(e=>`<li class="r3"><span>${dShort(e.t)}<small>${SRC[e.src]||''}${e.w!=null?`, Taille ${nf(e.w,1)} cm`:''}</small></span><b>${[e.kg!=null?nf(e.kg,1)+' kg':'',e.bf!=null?nf(e.bf,1)+' %':e.lo!=null?nf(e.lo)+'–'+nf(e.hi)+' %':''].filter(Boolean).join(', ')}</b><button type="button" data-bx="${e.t}" aria-label="Messung vom ${dShort(e.t)} löschen">${ic('x')}</button></li>`).join('')}</ul>${!L.bAll&&S.body.log.length>4?`<button type="button" id="bMore" class="wide" style="margin-top:8px">Alle ${S.body.log.length} Messungen</button>`:''}`:'';
@@ -36,12 +36,12 @@ function drawBody(){const B=bodyNow(),tile=(l,v,u,s)=>`<div><div class="sm mut">
  const fl2=S.body.log.filter(e=>(e.bf!=null||e.lo!=null)&&dDiff(today(),dk(e.t))<=365);$('bFc').hidden=fl2.length<2;if(fl2.length>1){const pt=fl2.map(e=>({x:dx(dk(e.t)),v:e.bf??(e.lo+e.hi)/2})),x0=Math.min(pt[0].x,-13);plot('bF',{x0,x1:0,dots:pt,goal:t||null,fmt:v=>nf(v,1),unit:'%',xf:x=>dLong(xk(x)),xt:[x0,Math.round(x0/2),0].map(x=>({x,l:x?dShort(new Date(xk(x)+'T12:00')):'heute'})),h:150})}drawPhotos()}
 
 const FACE=[['akne','Entzündete Pickel'],['mitesser','Mitesser & Poren'],['roetung','Rötungen'],['flecken','Flecken & Pickelmale'],['textur','Hautstruktur'],['linien','Feine Linien'],['trocken','Trockenheit'],['glanz','Fettiger Glanz']],FK=FACE.map(x=>x[0]);
-const FTIP={akne:['Benzoylperoxid 2,5–5 % (Apotheke) einmal täglich, dazu milde Pflege. Hält es an: Adapalen oder Azelainsäure verschreibt die Hautärztin.','stark','Reynolds 2024'],
- mitesser:['Retinoid abends (frei verkäuflich: Retinol; stärker: Adapalen vom Hautarzt) oder Salicylsäure 0,5–2 %. Nicht ausdrücken.','mittel','Reynolds 2024'],
- roetung:['Reizarme Pflege ohne Duftstoffe, Niacinamid 4–5 %, täglich Sonnenschutz. Bleibt die Rötung mit Knötchen: Rosazea abklären lassen.','mittel','Bissett 2005'],
- flecken:['Sonnenschutz LSF 30+ ist die Grundlage, dazu Niacinamid 4–5 % oder Azelainsäure. Pickel nicht ausdrücken, sonst bleiben Male.','mittel','Hakozaki 2002'],
- textur:['Retinol abends, erst 2–3 Abende pro Woche, dann steigern. Dazu täglich Sonnenschutz.','mittel','Kafi 2007'],
- linien:['Sonnenschutz bremst die Hautalterung, Retinoide glätten feine Linien.','stark','Hughes 2013; Kafi 2007'],
+const FTIP={akne:['Benzoylperoxid 2,5–5 % (Apotheke) einmal täglich dünn auftragen, dazu milde Pflege. Azelainsäure ist die sanftere Wahl. Hält es an, verschreibt die Hautärztin Adapalen.','stark','Reynolds 2024; Liu 2020'],
+ mitesser:['Salicylsäure 0,5–2 % oder ein Retinoid am Abend. Gut belegt ist nur das verschreibungspflichtige Adapalen, bei Retinol sind die Belege schwach. Nicht ausdrücken.','mittel','Reynolds 2024'],
+ roetung:['Reizarme Pflege ohne Duftstoffe, Azelainsäure oder Niacinamid 4–5 %, täglich Sonnenschutz. Bleibt die Rötung, vor allem mit Knötchen: Rosazea abklären lassen.','mittel','King 2023; Bissett 2005'],
+ flecken:['Sonnenschutz LSF 30+ ist die Grundlage, dazu Azelainsäure oder Niacinamid 4–5 %. Pickelmale verblassen langsam: Mit Cremes wurden sie bei 72 von 100 besser, ganz weg waren sie bei 5.','mittel','King 2023; Kashetsky 2024'],
+ textur:['Retinal oder Fruchtsäure an zwei bis drei Abenden pro Woche, nie beides am selben. Dazu täglich Sonnenschutz.','gering','Kwon 2018; Abels 2011'],
+ linien:['Täglicher Sonnenschutz bremst neue Linien, das ist gut belegt. Retinol kann etwas glätten, die Belege dafür sind schwach.','stark','Hughes 2013; Spierings 2021'],
  trocken:['Lauwarm und mild reinigen, direkt danach Creme mit Glycerin oder Ceramiden.','mittel','Purnamawati 2017'],
  glanz:['Morgens und abends mild reinigen; Niacinamid 2–5 % senkt die Talgmenge.','gering','Draelos 2006']};
 const lvBar=(v,c)=>`<span class="lv" role="img" aria-label="Stufe ${v} von 3">${[1,2,3].map(i=>`<i style="${i<=v?`background:${c}`:''}"></i>`).join('')}</span>`;
@@ -79,11 +79,11 @@ function pZeit(p){return p.typ==='sonnenschutz'?'morgens':['retinoid','saeure','
 const has=(p,re)=>re.test([p.n,...(p.act||[]).map(a=>a.n)].join(' ').toLowerCase());
 function pEv(p){const o=[];if(p.typ==='sonnenschutz')o.push('Täglicher Sonnenschutz: weniger Hautalterung (Hughes 2013, Belege stark)');
  if(has(p,/niacinamid/))o.push('Niacinamid: weniger Flecken, Rötung und Talg (Hakozaki 2002; Draelos 2006)');
- if(p.typ==='retinoid'||has(p,RETX))o.push('Retinoid: feine Linien, Mitesser (Kafi 2007; Reynolds 2024)');
+ if(p.typ==='retinoid'||has(p,RETX))o.push(has(p,/adapalen|tretinoin/)?'Retinoid: gegen Pickel und Mitesser (Reynolds 2024, stark empfohlen)':'Retinol oder Retinal: glattere Haut, Belege schwach (Spierings 2021; Kwon 2018)');if(has(p,AHAX))o.push('Fruchtsäure: besserte leichte Akne (Abels 2011, eine Studie)');
  if(has(p,/salicyl|\bbha\b/))o.push('Salicylsäure: gegen Mitesser (Reynolds 2024, bedingt empfohlen)');
  if(p.typ==='bpo'||has(p,/benzoyl/))o.push('Benzoylperoxid: gegen entzündliche Pickel (Reynolds 2024, stark empfohlen)');
- if(has(p,/azelain/))o.push('Azelainsäure: gegen Pickel (Reynolds 2024, bedingt empfohlen)');
- if(has(p,/ascorb|vitamin c/))o.push('Vitamin C: Antioxidans, Belege gering (Al-Niaimi 2017)');
+ if(has(p,/azelain/))o.push('Azelainsäure: gegen Rötungen, Pickel und Flecken (King 2023; Reynolds 2024)');
+ if(has(p,/ascorb|vitamin c/))o.push('Vitamin C: hellere, glattere Haut in kleinen Studien (Correia 2023)');
  if(has(p,/ceramid|glycerin|hyaluron|urea|harnstoff/))o.push('Stärkt die Hautbarriere (Purnamawati 2017)');
  if(p.f||has(p,/fluorid|fluoride|monofluorphosphat/))o.push('Fluorid: weniger Karies (Walsh 2019, Belege stark)');
  if(['zahnseide','interdental'].includes(p.typ))o.push('Zwischenräume reinigen: womöglich weniger Zahnfleischentzündung (Worthington 2019, Belege gering)');
@@ -97,17 +97,19 @@ function pWarn(p){const w=[];if(p.typ==='sonnenschutz'&&p.lsf&&p.lsf<30)w.push('
  if(p.typ==='mundspuelung')w.push('Nicht direkt nach dem Putzen, sonst spült sie das Fluorid weg: lieber mittags.');
  return w}
 function routineWarn(){const H=S.care.prods.filter(p=>p.area==='haut'),pm=H.filter(p=>pZeit(p)!=='morgens'),w=[],ret=pm.some(p=>p.typ==='retinoid'||has(p,RETX)),ac=pm.some(p=>p.typ==='saeure'||has(p,/salicyl|glycol|milchsäure|mandelsäure|\baha\b|\bbha\b/)),bp=pm.some(p=>p.typ==='bpo'||has(p,/benzoyl/));
- if(ret&&ac)w.push('Retinoid und Säure-Peeling nicht am selben Abend: abwechseln, sonst reizt es.');
+ if(ret&&ac&&!S.care.h0)w.push('Retinoid und Säure nicht am selben Abend, sonst reizt es. Der Hautplan oben teilt sie für dich auf.');
  if(ret&&bp)w.push('Benzoylperoxid morgens, Retinoid abends: so verträgt die Haut beides besser.');
  if((ret||ac)&&!H.some(p=>p.typ==='sonnenschutz'))w.push('Mit Retinoid oder Säure ist täglicher Sonnenschutz Pflicht. Du hast noch keinen eingetragen.');
  return w}
 function drawProds(){const A=S.care.prods,so=(a,b)=>a.area.localeCompare(b.area)||(TYP[a.typ][1]-TYP[b.typ][1]),am=A.filter(p=>['morgens','beide'].includes(pZeit(p))).sort(so),pm=A.filter(p=>['abends','beide'].includes(pZeit(p))).sort(so);
  const tpl={am:['Mild reinigen oder nur Wasser','Feuchtigkeitscreme','Sonnenschutz LSF 30+','Zähne 2 Min. mit Fluorid-Zahnpasta, ausspucken, nicht nachspülen'],pm:['Reinigen','Wirkstoff passend zum Scan, z. B. Retinol oder Benzoylperoxid','Feuchtigkeitscreme','Zahnseide oder Bürstchen, dann Zähne putzen']};
- const col=(t,a,k)=>`<div><b>${t}</b><ol>${A.length?(a.length?a.map(p=>`<li>${esc(p.n)} <span class="mut sm">${TYP[p.typ][0]}</span></li>`).join(''):'<li class="mut">Noch nichts für diese Zeit</li>'):tpl[k].map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+ /* läuft der Hautplan, stehen bei Retinoid und Säure die Wochentage */
+ const H=hPlan(),dys=p=>{if(!H.on||p.area!=='haut')return'';const f=['ret','bha','aha'].find(f=>H.o[f]?.id===p.id);if(!f)return'';const d=WKO.filter(x=>H.w[x]===f).map(x=>WK2[x]);return d.length?`, ${d.join(' und ')}`:', gerade Pause'};
+ const col=(t,a,k)=>`<div><b>${t}</b><ol>${A.length?(a.length?a.map(p=>`<li>${esc(p.n)} <span class="mut sm">${TYP[p.typ][0]}${k==='pm'?dys(p):''}</span></li>`).join(''):'<li class="mut">Noch nichts für diese Zeit</li>'):tpl[k].map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
  $('routines').innerHTML=(A.length?'':'<p class="sm mut" style="grid-column:1/-1;margin:0">Vorschlag nach Studienlage, bis du eigene Produkte einträgst:</p>')+col('Morgens',am,'am')+col('Abends',pm,'pm')+(A.some(p=>p.typ==='mundspuelung')?'<p class="sm mut" style="grid-column:1/-1;margin:0">Mundspülung tagsüber, nicht direkt nach dem Putzen.</p>':'');
  const rw=routineWarn();
  $('prods').innerHTML=rw.map(x=>`<p class="warn">${x}</p>`).join('')+(A.length?A.map(p=>{const ev=pEv(p),wn=pWarn(p);return`<div class="prod"><div><b>${esc(p.n)}</b>${p.brand?` <span class="mut sm">${esc(p.brand)}</span>`:''}<div class="sm mut">${TYP[p.typ][0]}, ${pZeit(p)}${p.act.length?': '+p.act.map(a=>esc(a.n+(a.k?' '+a.k:''))).join(', '):''}</div>${ev.map(x=>`<div class="sm">✓ ${x}</div>`).join('')}${wn.map(x=>`<div class="sm" style="color:var(--r)">! ${x}</div>`).join('')}</div><button type="button" data-px="${esc(p.id)}" aria-label="${esc(p.n)} entfernen"><svg class="i"><use href="#i-x"/></svg></button></div>`}).join(''):'<p class="sm mut">Fotografier deine Pflegeprodukte (Creme, Sonnenschutz, Zahnpasta …). Die KI liest die Wirkstoffe, und ich ordne sie mit Studienlage in deine Routine ein.</p>')}
-function drawKoerper(){$('mHipL').hidden=!fem();$('mKg').placeholder=bodyNow().kg?nf(bodyNow().kg,1):'';drawBody();drawFace();drawTeeth();drawProds();SMP().then(s=>{const n=$('scanNote');n.hidden=noKey()?false:!!s&&L.img;if(noKey())n.innerHTML='Die Scans brauchen den kostenlosen KI-Schlüssel: <a href="#ki">jetzt einrichten</a>. Maßband und Routinen gehen ohne.';else n.textContent=!s?'Die Foto-Scans laufen mit Claude, also in der Claude-App bzw. auf claude.ai. Maßband und Routinen gehen überall.':'Diese Ansicht kann keine Bilder senden. Maßband und Routinen gehen trotzdem.'})}
+function drawKoerper(){$('mHipL').hidden=!fem();$('mKg').placeholder=bodyNow().kg?nf(bodyNow().kg,1):'';drawBody();drawFace();drawHaut();drawTeeth();drawProds();SMP().then(s=>{const n=$('scanNote');n.hidden=noKey()?false:!!s&&L.img;if(noKey())n.innerHTML='Die Scans brauchen den kostenlosen KI-Schlüssel: <a href="#ki">jetzt einrichten</a>. Maßband und Routinen gehen ohne.';else n.textContent=!s?'Die Foto-Scans laufen mit Claude, also in der Claude-App bzw. auf claude.ai. Maßband und Routinen gehen überall.':'Diese Ansicht kann keine Bilder senden. Maßband und Routinen gehen trotzdem.'})}
 
 /* scans */
 const SCANS={body:{t:'Körper-Scan',tips:['Gleichmäßiges Licht von vorn, kein Gegenlicht.','Enge Sportkleidung, Bauch und Oberkörper gut zu sehen.','Gerade und entspannt stehen, iPhone auf Hüfthöhe abstellen.','Für Vergleiche immer morgens am gleichen Ort.'],note:'Schätzt den Körperfettanteil als Bereich. Ein Foto ersetzt keine Messung: Für solche KI-Schätzungen gibt es noch keine Prüfung, das Maßband ist besser belegt. Größe und Gewicht kommen aus deinem Profil und von der Waage, ein Foto zeigt sie nicht. Nur für Erwachsene.'},
@@ -215,7 +217,7 @@ const shareVerse=async()=>{const[,r,t]=verseOf(),x=`${t}\n${r}, Lutherbibel 1912
 const uvDay=k=>{const m=+k.slice(5,7);return m>=4&&m<=9||S.care.prods.some(p=>p.area==='haut'&&(['retinoid','saeure'].includes(p.typ)||has(p,RETX)))};
 const careNeed=(k=today())=>CARE.filter(([c])=>c!=='spf'||uvDay(k)),careAll=k=>{const c=S.days[k]?.c||[];return careNeed(k).every(([q])=>c.includes(q))};
 function careStreak(){let n=0;for(let i=0;i<1500;i++){if(careAll(dayKey(i)))n++;else if(i>0)break}return n}
-function drawCare(){const c=day().c||[];$('hCare').innerHTML=CARE.map(([k,n,ic])=>{const on=c.includes(k);return`<button type="button" class="ct" data-c="${k}" aria-pressed="${on}"><svg class="i"><use href="#${on?'i-check':ic}"/></svg><span>${n}${k==='spf'&&!uvDay(today())?'<small>im Winter freiwillig</small>':''}</span></button>`}).join('');drawCareSum()}
+function drawCare(){const c=day().c||[];$('hCare').innerHTML=CARE.map(([k,n,ic])=>{const on=c.includes(k);return`<button type="button" class="ct" data-c="${k}" aria-pressed="${on}"><svg class="i"><use href="#${on?'i-check':ic}"/></svg><span>${n}${k==='spf'&&!uvDay(today())?'<small>im Winter freiwillig</small>':k==='pm'&&hTile(today())?`<small>${hTile(today())}</small>`:''}</span></button>`}).join('');drawCareSum()}
 function drawCareSum(){const c=day().c||[],nd=careNeed(),s=careStreak();$('hCareS').textContent=`${nd.filter(([k])=>c.includes(k)).length} von ${nd.length} erledigt${s?`, ${s} ${s===1?'Tag':'Tage'} in Folge komplett`:''}`}
 $('hCare').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c,d=day(),on=!(d.c||[]).includes(k);d.c=(d.c||[]).filter(x=>x!==k);if(on)d.c.push(k);touch();drawCare();haptic();if(on&&careAll(today()))toast('Pflege für heute komplett.')});
 

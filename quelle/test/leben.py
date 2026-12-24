@@ -33,7 +33,7 @@ async def main():
             h=await T('#hHi');ok(f'{k} Gruß',('Frohe Ostern' if k in('2027-03-28','2027-03-29') else 'Guten Morgen') in h,h);d=await T('#hDate');ok(f'{k} Datum',str(tag.day)+'.' in d,d)
             ok(f'{k} neuer Tag ist leer',await J('day().food.length')==0 and not await J('day().rec') and await J('drunk(day())')==0,await J('day()'))
             # Morgen-Check
-            await tap('[data-go=check]');await run(500);await pg.fill('#fRhr',str(54+R.randrange(6)));await pg.fill('#fHrv',str(48+R.randrange(16)));await pg.fill('#fBt',f'22:{30+R.randrange(29)}');await pg.fill('#fWt',f'06:{20+R.randrange(30)}');await pg.fill('#fSl',f'7,{R.randrange(1,9)}')
+            await tap('[data-go=check]');await run(500);await tap('[data-tcm]');await run(500);await pg.fill('#fRhr',str(54+R.randrange(6)));await pg.fill('#fHrv',str(48+R.randrange(16)));await pg.fill('#fBt',f'22:{30+R.randrange(29)}');await pg.fill('#fWt',f'06:{20+R.randrange(30)}');await pg.fill('#fSl',f'7,{R.randrange(1,9)}')
             await pg.evaluate("a=>{for(const[i,v]of a){const e=document.getElementById(i);if(e)e.checked=v}}",[['j_alk',i%5==0],['j_spaet',i%7==0]]);await tap('#bRec');await run(400);r=await J('day().rec');ok(f'{k} Erholung',r and 1<=r<=99,(r,await T('#recMsg')))
             # Frühstück: am ersten Tag suchen, danach „wie gestern“
             await J("location.hash='#essen'");await run(300)

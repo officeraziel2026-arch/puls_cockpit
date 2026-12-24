@@ -3,7 +3,7 @@ Vorher: python3 build.py --test"""
 import subprocess,sys,os,time
 H=os.path.dirname(os.path.abspath(__file__));A=sys.argv[1] if len(sys.argv)>1 else 'chromium';S='schnell' in sys.argv
 E=['chromium','webkit'] if A=='beide' else [A]
-MIT=['flow1','flow2','flow3','qr2','schluessel','etikett','vitamin','spende','sauna','wege','piste','pistegh','claude','calib','gemma','gym','sup','aehnlich','rund','schutz','zeiten']+([] if S else ['update','jahre','kaputt','leben'])
+MIT=['flow1','flow2','flow3','qr2','schluessel','etikett','vitamin','spende','sauna','wege','persoenlich','haut','piste','pistegh','claude','calib','gemma','gym','vorschlag','sup','aehnlich','rund','schutz','zeiten']+([] if S else ['update','jahre','kaputt','leben'])
 OHNE=['daten','formulas','qr','hosts','pistesim']+([] if S else ['migrate','offline','cam','ppg','search'])
 bad=[]
 def lauf(n,*a):

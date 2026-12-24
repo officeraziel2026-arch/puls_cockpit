@@ -7,7 +7,7 @@ EX={'Bankdrücken':'brust trizeps* schulter*','Schrägbankdrücken Kurzhantel':'
 async def main(eng):
     server()
     async with async_playwright() as p:
-        b,c,e=await ctx(p,eng);await c.add_init_script(seed_js(mkseed(12)));pg=await c.new_page();await pg.goto(URL+'#training');await pg.wait_for_timeout(900)
+        b,c,e=await ctx(p,eng);await c.add_init_script(seed_js(mkseed(12),"localStorage.setItem('pc.gpv','0')"));pg=await c.new_page();await pg.goto(URL+'#training');await pg.wait_for_timeout(900)
         J=lambda x:pg.evaluate("c=>{const r=__T(c);return r===undefined?null:r}",x);T=lambda s:pg.inner_text(s);W=pg.wait_for_timeout
         got=await J("(%s).map(n=>{const m=musOf(n);return m&&m.map(([k,f])=>k+(f<1?'*':'')).join(' ')})"%json.dumps(list(EX)));d=[(n,g,w) for (n,w),g in zip(EX.items(),got) if g!=w];ok(f'{len(EX)} Übungen richtig zugeordnet',not d,d)
         ns=lambda rows,n='Bankdrücken':J(f"nextStep({{rows:{json.dumps(rows)}}},{json.dumps(n)})")
