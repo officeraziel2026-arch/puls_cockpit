@@ -20,6 +20,9 @@ function planRules(){const d=day(),h=new Date().getHours()+new Date().getMinutes
  const w7=weekAvg(dayKey(1));if(w7.n>=3){const low=COV.filter(r=>r[0]!=='vD').map(r=>({r,p:w7.t[r[0]]/refOf(r[0],tg)})).sort((a,b)=>a.p-b.p)[0];if(low&&low.p<.75){const s=srcFor(low.r[0],refOf(low.r[0],tg)),f=s[(dDiff(today(),'2026-01-01')+9e3)%Math.min(5,s.length)]||s[0];if(f)add(5,'essen',`${low.r[1]} lag zuletzt bei ${nf(low.p*100)} % des Ziels. Gute Quelle: ${f.q.n}, ${f.q.pl} deckt ${nf(f.x/refOf(low.r[0],tg)*100)} %.`)}}
  {const s=spFe(),v=w7.n>=3?w7.t.fe/refOf('fe',tg):1;if(s&&v<1){const q=srcFor('fe',refOf('fe',tg)),f=q[(dDiff(today(),'2026-01-01')+9e3)%Math.min(5,q.length)]||q[0];if(f)add(6,'essen',`Nach deiner Blutspende zählt Eisen doppelt, zuletzt waren es ${nf(v*100)} % des Ziels. Gute Quelle: ${f.q.n}, dazu etwas mit Vitamin C.`)}}
  const wg=waterGoal(d),wsoll=wg*cl((h-7)/14,0,1);if(h>=11&&drunk(d)<wsoll-600)add(4,'essen',`Trink noch etwas: ${lit(drunk(d))} von ${lit(wg)} Litern bisher.`);
+ /* Sauna: Schweiß nachtrinken; nach dem Krafttraining an die Infrarotkabine erinnern, wenn jemand ohnehin in die Sauna geht */
+ if(saMin(d)&&drunk(d)<wg-400&&h>=11)add(6.5,'essen',`Nach der Sauna nachtrinken: Dir fehlen noch ${lit(wg-drunk(d))} Liter bis zum Ziel, rund ${lit(Math.round(saMl(d)/50)*50)} davon hast du ausgeschwitzt.`);
+ else if(!saMin(d)&&saW(today(),21).d>=2&&(d.w||[]).some(x=>x.typ==='kraft')&&!saWarn(today()).length)add(4,'erholung','Gehst du noch in die Sauna? Nach dem Krafttraining passt die Infrarot-Sauna: Sie linderte im Versuch den Muskelkater.');
  /* Erholung */
  const bed=si.go;if(d.sl!=null&&d.sl<si.nd-1)add(6,'erholung',`Nur ${hm(d.sl)} geschlafen. ${bed!=null?`Geh heute bis ${m2t(bed)} Uhr ins Bett.`:'Geh heute früher ins Bett.'}`);
  else if(si.acc!=null&&si.n>=4&&si.acc<-3)add(5,'erholung',`Dein Schlafkonto liegt bei −${hm(-si.acc)} in 7 Tagen. ${bed!=null?`Ins Bett bis ${m2t(bed)} Uhr`:'Eine Stunde früher ins Bett'} hilft.`);
