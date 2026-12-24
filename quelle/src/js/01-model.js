@@ -27,12 +27,16 @@ function kcalMin(hr){const w=+P().kg||75,a=+P().age||30,v=+P().vo2;const kj=v?(f
 const bmr=()=>10*(+P().kg||75)+6.25*(+P().cm||175)-5*(+P().age||30)+(fem()?-161:5);
 const palBase=()=>bmr()*(+P().pal||1.6);
 const dailyBase=()=>{const t=TD();return t.use?t.base:palBase()};
-const kcalTarget=d=>Math.round(Math.max(bmr(),dailyBase()+(d?.tk||0)+(+P().goal||0)));
+/* Alltagswege: Spaziergänge, die das Armband von allein erkennt. Bei „Gemischt“ (PAL 1,6) und „Viel auf den Beinen“ (1,8) stecken sie schon im Alltagsverbrauch,
+   der Abstand zu „Fast nur sitzend“ (1,4) ist ja genau das Gehen und Stehen (DGE). Zum Kalorienziel kommt nur, was darüber hinausgeht, zum Trinkziel nichts */
+const isWay=e=>!!e?.gg&&e.typ==='geh'&&/^(Gehen|Gassi gehen)$/.test(e.nm||''),wayIn=()=>Math.max(0,((+P().pal||1.6)-1.4)*bmr());
+const tkOf=d=>{const w=(d?.w||[]).reduce((a,e)=>a+(isWay(e)?e.net||0:0),0);return Math.max(0,(d?.tk||0)-Math.min(w,wayIn()))};
+const kcalTarget=d=>Math.round(Math.max(bmr(),dailyBase()+tkOf(d)+(+P().goal||0)));
 /* DGE: bei Übergewicht zählt das Normalgewicht; mit Krafttraining rechne ich bis BMI 30 mit dem echten Gewicht */
 function protKg(){const kg=+P().kg||75,h=(+P().cm||175)/100,lim=(+P().prot>=1.2?30:25)*h*h;return Math.min(kg,lim)}
 const protTarget=k=>Math.round((+P().prot||.8)*protKg()+(k?spProt(k):0));
 /* DGE: 35 ml je kg am Tag (ab 51: 30 ml), davon kommen rund 1,2 l aus Essen und Stoffwechsel. Dazu 0,6 l je Stunde Training (ACSM: 0,4–0,8 l) */
-function waterGoal(d=day()){const kg=+P().kg||75,old=(+P().age||30)>=51,b=cl(old?30*kg-1020:35*kg-1190,1000,2600),ex=(d.w||[]).reduce((a,e)=>a+(e.dur||0),0);return Math.round((b+Math.min(ex/60*600,1800)+(d.sp?.ml||0)+saMl(d))/50)*50}
+function waterGoal(d=day()){const kg=+P().kg||75,old=(+P().age||30)>=51,b=cl(old?30*kg-1020:35*kg-1190,1000,2600),ex=(d.w||[]).reduce((a,e)=>a+(isWay(e)?0:e.dur||0),0);return Math.round((b+Math.min(ex/60*600,1800)+(d.sp?.ml||0)+saMl(d))/50)*50}
 function rmssd(a){const c=[];for(let i=1;i<a.length;i++){const p=a[i-1],q=a[i];if(p>300&&p<2000&&q>300&&q<2000&&Math.abs(q-p)<.2*p)c.push((q-p)**2)}return c.length>=20?Math.sqrt(mean(c)):null}
 function recov(e,to=today(),m){const b=base(to,m||e.hm),zs=[];if(e.hrv)zs.push([.5,cl((Math.log(e.hrv)-b.hM)/b.hS,-3,3)]);if(e.rhr)zs.push([.25,cl((b.rM-e.rhr)/b.rS,-3,3)]);if(e.sl!=null)zs.push([.25,cl((e.sl/(+P().sleep||8)-.9)/.1,-3,2)]);
  if(!zs.length)return null;const w=zs.reduce((s,x)=>s+x[0],0);return cl(Math.round(60+20*zs.reduce((s,x)=>s+x[0]*x[1],0)/w),1,99)}
@@ -57,5 +61,5 @@ let TDc=null,TDt=0;
 function TD(){if(TDc&&Date.now()-TDt<60000)return TDc;TDt=Date.now();TDc={use:false};const from=dayKey(28),ks=Object.keys(S.days).filter(k=>k>=from&&k<today()).sort(),lo=.55*bmr();
  const eat=ks.map(k=>({k,v:S.days[k].food.reduce((a,e)=>a+eatK(e),0)})).filter(x=>x.v>=lo),wl=wTrend().filter(x=>x.k>=from),o={use:false,n:eat.length,w:wl.length,days:wl.length?dDiff(wl.at(-1).k,wl[0].k):0};
  if(eat.length>=10&&wl.length>=5&&o.days>=12){const x=wl.map(p=>dDiff(p.k,wl[0].k)),y=wl.map(p=>p.kg),mx=mean(x),my=mean(y),sxx=x.reduce((s,v)=>s+(v-mx)**2,0),b=x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0)/sxx,rs=Math.sqrt(x.reduce((s,v,i)=>s+(y[i]-my-b*(v-mx))**2,0)/Math.max(1,x.length-2)),ek=kcalPerKg(),mi=mean(eat.map(e=>e.v)),se=Math.sqrt((rs/Math.sqrt(sxx)*ek)**2+(sdv(eat.map(e=>e.v))/Math.sqrt(eat.length))**2);
-  o.v=mi-b*ek;o.se=se;o.rate=b*7;o.eat=mi;const tk=mean(eat.map(e=>S.days[e.k].tk||0));o.base=o.v-tk;const p=palBase();o.low=se<=350&&o.v<=bmr()*1.05;o.ok=se<=350&&!o.low&&o.v<bmr()*3;o.use=o.ok&&+P().tdee!==0;if(o.use){const w=cl(1-se/700,.5,1);o.base=w*o.base+(1-w)*p}}
+  o.v=mi-b*ek;o.se=se;o.rate=b*7;o.eat=mi;const tk=mean(eat.map(e=>tkOf(S.days[e.k])));o.base=o.v-tk;const p=palBase();o.low=se<=350&&o.v<=bmr()*1.05;o.ok=se<=350&&!o.low&&o.v<bmr()*3;o.use=o.ok&&+P().tdee!==0;if(o.use){const w=cl(1-se/700,.5,1);o.base=w*o.base+(1-w)*p}}
  return TDc=o}

@@ -29,7 +29,8 @@ function clean(o){const n={prof:cleanProf(o?.prof),days:{},recent:[],favs:[],age
  for(const[k,v]of Object.entries(o?.ages||{}))if(isDay(k)&&isFinite(+v))n.ages[k]=+v;return n}
 /* localStorage ist der schnelle Startspeicher (letzte 45 Tage und alles, was noch nicht im großen Speicher steht), der große Speicher ist IndexedDB bzw. das Claude-Konto */
 function slim(all=true){const cut=dayKey(45),o={...S,days:{}};for(const k in S.days)if((k>=cut||all&&SY.dirty.has('d-'+k))&&S.days[k].u)o.days[k]=S.days[k];return o}
-function saveLocal(){if(L.gone)return;const put=x=>localStorage.setItem(KEY,JSON.stringify(x));try{put(SY.col?slim():S)}catch{try{put(slim(false))}catch{}}}
+/* L.up: erst wenn start() die Daten geladen hat. Vorher ist S leer, und Wegwischen beim Öffnen einer neuen Fassung hätte den schnellen Speicher mit nichts überschrieben */
+function saveLocal(){if(L.gone||!L.up)return;const put=x=>localStorage.setItem(KEY,JSON.stringify(x));try{put(SY.ready?slim():S)}catch{try{put(slim())}catch{try{put(slim(false))}catch{}}}}
 function loadLocal(){try{const s=localStorage.getItem(KEY);return s?clean(JSON.parse(s)):null}catch{return null}}
 const SY={col:null,wdoc:null,ready:false,dirty:new Set(),timer:0,due:0,busy:false,state:'local',wlast:''};
 function touch(k=today(),urgent=true){const d=S.days[k];if(!d)return;d.u=Date.now();SY.dirty.add('d-'+k);TDc=null;persist(urgent)}
@@ -57,12 +58,12 @@ function mergeRemote(docs){let ch=false;const seen=new Set();
   else if(s.id==='body'||s.id==='care'){const loc=S[s.id];if((+x.u||0)>(loc.u||0)){S[s.id]=s.id==='body'?cleanBody(x):cleanCare(x);ch=true}else if((loc.u||0)>(+x.u||0))SY.dirty.add(s.id)}
   else if(/^d-\d{4}-\d\d-\d\d$/.test(s.id)){const k=s.id.slice(2),loc=S.days[k];if(!loc||(+x.u||0)>(loc.u||0)){S.days[k]=cleanDay(x);ch=true}else if((loc.u||0)>(+x.u||0))SY.dirty.add(s.id)}}
  if(!seen.has('profile')&&S.pu)SY.dirty.add('profile');for(const k of['body','care'])if(!seen.has(k)&&S[k].u)SY.dirty.add(k);for(const k in S.days)if(!seen.has('d-'+k)&&S.days[k].u)SY.dirty.add('d-'+k);
- if(ch){BC=null;TDc=null;saveLocal();fillForms();render()}}
+ /* ab hier weiß SY.dirty, was noch nicht im großen Speicher steht */SY.ready=true;if(ch){BC=null;TDc=null;saveLocal();fillForms();render()}}
 /* zwei Stände desselben Tages zusammenführen: Trainings und Essen ergänzen sich, nichts zählt doppelt */
 const wSum=d=>(d.w||[]).reduce((a,e)=>{a.tr+=e.tr||0;a.net+=e.net||0;if(e.z>=0)a.z[e.z]+=e.dur*60;a.mv[0]+=e.mv?.[0]||0;a.mv[1]+=e.mv?.[1]||0;return a},{tr:0,net:0,z:[0,0,0,0,0],mv:[0,0]});
 function mergeDay(l,d){const A=wSum(l),X=wSum(d),mx=(p,q)=>Math.max(p,q,0),live={tr:mx(l.trimp-A.tr,d.trimp-X.tr),net:mx(l.tk-A.net,d.tk-X.net),z:l.z.map((v,i)=>mx(v-A.z[i],d.z[i]-X.z[i])),mv:l.mv.map((v,i)=>mx(v-A.mv[i],d.mv[i]-X.mv[i]))};
  if(d.w?.length){const ids=new Set((l.w||[]).map(x=>x.id));for(const x of d.w)if(!ids.has(x.id))(l.w??=[]).push(x)}const W=wSum(l);l.trimp=live.tr+W.tr;l.tk=live.net+W.net;l.z=live.z.map((v,i)=>v+W.z[i]);l.mv=live.mv.map((v,i)=>v+W.mv[i]);
- for(const f of[...Object.keys(DNUM),'hm','gz','ss','hc'])if(f!=='wa'&&l[f]==null&&d[f]!=null)l[f]=d[f];if(d.wa!=null)l.wa=Math.max(l.wa||0,d.wa);for(const f of['j','c'])if(d[f])l[f]=[...new Set([...(l[f]||[]),...d[f]])];if(!l.brief&&d.brief)l.brief=d.brief;if(!l.sp&&d.sp)l.sp=d.sp;if(d.sa){const h=new Set((l.sa||[]).map(x=>x.i));for(const x of d.sa)if(!h.has(x.i))(l.sa??=[]).push(x)}if(d.pm){const h=new Set((l.pm||[]).map(p=>p.t));l.pm=[...(l.pm||[]),...d.pm.filter(p=>!h.has(p.t))].sort((a,b)=>a.t-b.t)}
+ if(l.rec==null&&d.rec!=null&&d.ra)l.ra=1;for(const f of[...Object.keys(DNUM),'hm','gz','ss','hc'])if(f!=='wa'&&l[f]==null&&d[f]!=null)l[f]=d[f];if(d.wa!=null)l.wa=Math.max(l.wa||0,d.wa);for(const f of['j','c'])if(d[f])l[f]=[...new Set([...(l[f]||[]),...d[f]])];if(!l.brief&&d.brief)l.brief=d.brief;if(!l.sp&&d.sp)l.sp=d.sp;if(d.sa){const h=new Set((l.sa||[]).map(x=>x.i));for(const x of d.sa)if(!h.has(x.i))(l.sa??=[]).push(x)}if(d.pm){const h=new Set((l.pm||[]).map(p=>p.t));l.pm=[...(l.pm||[]),...d.pm.filter(p=>!h.has(p.t))].sort((a,b)=>a.t-b.t)}
  const have=new Set(l.food.map(e=>e.id)),h2=new Set(l.food.map(e=>e.t+'|'+e.n));for(const e of d.food)if(!have.has(e.id)&&!h2.has(e.t+'|'+e.n))l.food.push(e);l.food.sort((a,c)=>a.t-c.t)}
 function mergeBackup(o){if(!o||typeof o!=='object'||(!o.days&&!o.prof))throw new Error('kein Backup');const b=clean(o);for(const[k,d]of Object.entries(b.days)){if(S.days[k]&&S.days[k].u)mergeDay(S.days[k],d);else S.days[k]=d;S.days[k].u=Date.now();SY.dirty.add('d-'+k)}
  const ts=new Set(S.body.log.map(e=>e.t));if(b.body.log.length){S.body.log=[...S.body.log,...b.body.log.filter(e=>!ts.has(e.t))].sort((a,c)=>a.t-c.t);if(S.body.goal==='')S.body.goal=b.body.goal;S.body.u=Date.now();SY.dirty.add('body')}

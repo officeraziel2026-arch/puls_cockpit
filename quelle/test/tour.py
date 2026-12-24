@@ -18,7 +18,7 @@ async def main(engine,dark):
         await go('coach');await shot('coach');ai.reply='Gute Frage! Dir fehlen heute vor allem **Vitamin C** und **Magnesium**.\n\n- 1 Orange oder Paprika (150 g): über 100 mg Vitamin C\n- 30 g Kürbiskerne: rund 90 mg Magnesium\n- 200 g Brokkoli dazu\n\nDamit kommst du auf etwa 350 kcal und bleibst im Ziel.';await pg.locator('#sugg button').nth(1).tap();await W(900);await shot('coach2')
         await go('essen');await pg.tap('[data-go=search]');await W(700);await shot('suche0');await pg.fill('#q','lachs');await W(300);await shot('suche');await pg.tap('#results button[data-i="0"]');await W(300);await shot('menge');await esc();await W(300)
         ai.reply=FOOD;await pg.set_input_files('#photoIn',{'name':'e.jpg','mimeType':'image/jpeg','buffer':jpg()});await W(60);await shot('foto1');await W(1500);await shot('foto2');await pg.evaluate("document.querySelector('#sheetBox').scrollTo(0,9999)");await W(150);await shot('foto3');await esc();await W(300)
-        await pg.tap('[data-nut=mg]');await W(400);await shot('naehrstoff');await esc();await W(300)
+        await pg.tap('#micA');await W(100);await pg.tap('[data-nut=mg]');await W(400);await shot('naehrstoff');await esc();await W(300)
         await pg.locator('[data-e]').first.tap();await W(350);await shot('bearbeiten');await esc();await W(300)
         await go('training');await pg.tap('#bWork');await W(350);await shot('training');await pg.select_option('#wTyp','kraft');await W(150);await shot('kraft');await esc();await W(300);await pg.locator('.wn').first.tap();await W(350);await shot('training-detail');await esc();await W(300)
         await go('koerper')

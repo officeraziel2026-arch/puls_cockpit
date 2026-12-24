@@ -34,6 +34,7 @@ Voraussetzungen: Python mit `playwright` (Chromium und WebKit), `pillow`, `numpy
 - Namen im Speicher nicht umbenennen: IndexedDB `pulscockpit` mit `docs`, `kv`, `photos`, `prods`; localStorage `pulscockpit.v1` und alle `pc.*`.
 - Neue Felder nur ergänzen, mit Vorgabe für alte Stände. Alles, was gelesen wird, geht durch `clean`, `cleanProf`, `cleanEntry`, `cleanWork` in `03-storage-sync.js`: Dort jedes neue Feld eintragen, sonst wird es beim Laden entfernt.
 - Vor jedem Update legt die App selbst eine Sicherung an (`26-updates-sicherungen.js`). Diesen Weg nicht umgehen.
+- Vor `L.up` (gesetzt in `start()`, sobald die Daten geladen sind) darf nichts speichern, zeichnen oder rechnen. Vorher ist `S` leer. Wer einen neuen Einstieg baut (Ereignis, Zeitgeber), prüft `L.up` zuerst.
 - Schlüssel und Anmeldungen (`pc.key`, `pc.gh`) nie in Backups, Fehlermeldungen oder ins Repository schreiben. Nie im Chat danach fragen.
 
 ## Gut zu wissen
